@@ -16,6 +16,17 @@
     {{alternates}}
     <link rel="alternate" hreflang="x-default" href="./index.html" />
     <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+    <script>
+      // Local files load the font through CSS without a cross-origin preload.
+      if (location.protocol !== 'file:') {
+        const font = document.createElement('link');
+        font.rel = 'preload';
+        font.as = 'font';
+        font.crossOrigin = 'anonymous';
+        font.href = './assets/rubik.woff2';
+        document.head.append(font);
+      }
+    </script>
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./engraving.js"></script>
