@@ -228,6 +228,7 @@ h1 {
 .section-drawing {
   width: 88%;
   height: 88%;
+  opacity: 0;
   visibility: hidden;
 }
 .guide,
@@ -260,9 +261,11 @@ h1 {
   border-right: 1px solid;
 }
 .specimen:has(#cut:checked) :is(.metal, .metal-outline) {
+  opacity: 0;
   visibility: hidden;
 }
 .specimen:has(#cut:checked) .section-drawing {
+  opacity: 1;
   visibility: visible;
 }
 .plate-caption {
@@ -832,5 +835,39 @@ dd,
   .engraving {
     width: 108%;
     left: -4%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .engraving {
+    animation: reveal-lines var(--motion-intro) ease-out;
+    transition: opacity var(--motion-short) ease-out;
+  }
+  @keyframes reveal-lines {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  .metal,
+  .metal-outline {
+    animation: align-plate var(--motion-intro) var(--ease-out);
+  }
+  @keyframes align-plate {
+    from { transform: translate(-3%, -2.5%); }
+  }
+  .metal,
+  .metal-outline,
+  .section-drawing {
+    transition:
+      opacity var(--motion-short) ease-out,
+      visibility var(--motion-short) ease-out;
+  }
+  .v-face {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--motion-quick) ease-in;
+  }
+  .specimen:has(#cut:checked) .v-face {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--motion-panel) ease-out;
   }
 }

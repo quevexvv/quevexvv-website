@@ -93,10 +93,11 @@
   window.addEventListener('blur', reset);
   document.addEventListener('visibilitychange', reset);
   motion.addEventListener('change', reset);
+  // The canvas starts fully clipped while the engraving is revealed.
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     reset();
-  }).observe(canvas);
+  }).observe(field);
   new ResizeObserver(([entry]) => {
     const scale = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(entry.contentRect.width * scale);
