@@ -190,10 +190,6 @@ h1 {
   font-size: 16px;
   font-weight: 500;
 }
-.primary:active,
-.modes label:active span {
-  transform: translateY(1px);
-}
 .specimen {
   min-width: 0;
 }
@@ -204,20 +200,31 @@ h1 {
   justify-items: center;
   height: clamp(340px, 34vw, 493px);
 }
-.metal {
+.metal,
+.metal-outline {
   width: 97%;
   height: 100%;
+  translate: var(--plate-offset, none);
+}
+.metal-outline {
+  fill: var(--color-paper);
+}
+.metal {
   object-fit: contain;
   mix-blend-mode: lighten;
 }
 .metal,
+.metal-outline,
 .section-drawing {
+  position: relative;
   grid-area: 1 / 1;
   min-height: 0;
+  min-width: 0;
 }
 .section-drawing {
   width: 88%;
   height: 88%;
+  opacity: 0;
   visibility: hidden;
 }
 .guide,
@@ -249,10 +256,12 @@ h1 {
   border-bottom: 1px solid;
   border-right: 1px solid;
 }
-.specimen:has(#cut:checked) .metal {
+.specimen:has(#cut:checked) :is(.metal, .metal-outline) {
+  opacity: 0;
   visibility: hidden;
 }
 .specimen:has(#cut:checked) .section-drawing {
+  opacity: 1;
   visibility: visible;
 }
 .plate-caption {
@@ -303,12 +312,6 @@ h1 {
   }
   .primary:hover {
     background: var(--color-focus);
-  }
-  .primary .icon {
-    transition: transform var(--motion-short) ease-out;
-  }
-  .primary:hover .icon {
-    transform: translateY(2px);
   }
 }
 @media (max-width: 760px) {
@@ -815,10 +818,6 @@ dd,
   pointer-events: none;
   mask-image: radial-gradient(ellipse 50% 50%, var(--color-ink) 44%, transparent 100%);
 }
-.section-drawing,
-.metal {
-  position: relative;
-}
 .specimen:has(#cut:checked) .engraving {
   opacity: 0.27;
 }
@@ -826,5 +825,112 @@ dd,
   .engraving {
     width: 108%;
     left: -4%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-short);
+  }
+
+  .engraving {
+    animation: reveal-lines var(--motion-intro) ease-out;
+    transition: opacity var(--motion-short) ease-out;
+  }
+  @keyframes reveal-lines {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  .metal,
+  .metal-outline {
+    animation: align-plate var(--motion-intro) var(--ease-out);
+  }
+  @keyframes align-plate {
+    from { transform: translate(-3%, -2.5%); }
+  }
+  .metal,
+  .metal-outline,
+  .section-drawing {
+    transition:
+      opacity var(--motion-short) ease-out,
+      visibility var(--motion-short) ease-out;
+  }
+  .v-face {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--motion-quick) ease-in;
+  }
+  .specimen:has(#cut:checked) .v-face {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--motion-panel) ease-out;
+  }
+
+  .mast a {
+    transition: color var(--motion-quick) ease-out;
+  }
+  .modes span {
+    transition:
+      color var(--motion-quick) ease-out,
+      background-color var(--motion-quick) ease-out,
+      border-color var(--motion-quick) ease-out,
+      transform var(--motion-quick) ease-out;
+  }
+  .primary {
+    transition:
+      background-color var(--motion-short) ease-out,
+      transform var(--motion-quick) ease-out;
+  }
+  .primary:active,
+  .modes label:active span {
+    transform: translateY(1px);
+  }
+  .icon,
+  .expand::after {
+    transition: transform var(--motion-short) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .primary:hover .icon {
+      transform: translateY(2px);
+    }
+    :is(.git, .source, .contact-link):hover .icon {
+      transform: translate(2px, -2px);
+    }
+  }
+  .current,
+  .skipped {
+    animation: lesson-change var(--motion-short) var(--ease-out);
+  }
+  @keyframes lesson-change {
+    from { opacity: 0.3; transform: translateY(3px); }
+  }
+
+  /* Keep native disclosure and keyboard handling, even without transitions. */
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .case::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows var(--motion-short) ease-in,
+        content-visibility var(--motion-short) allow-discrete;
+    }
+    .case[open]::details-content {
+      grid-template-rows: 1fr;
+      transition-duration: var(--motion-panel);
+      transition-timing-function: var(--ease-out);
+    }
+    .case-panel {
+      min-height: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      opacity: 0;
+      transition: opacity var(--motion-short) ease-in;
+    }
+    .case[open] .case-panel {
+      opacity: 1;
+      transition: opacity var(--motion-short) ease-out;
+    }
   }
 }

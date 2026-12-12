@@ -74,19 +74,21 @@ function projectCase(project, lang, ui, open) {
       <span class="case-name">${name}</span>
       <span class="expand" aria-hidden="true"></span>
     </summary>
-    <div class="case-body">
-      <div class="case-copy">
-        <p class="question">${field('question')}</p>
-        <dl class="facts">${facts.join('')}</dl>
-        ${
-          project.url
-            ? `<a class="source" href="${link(project.url)}">${field('link')}
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
-        </a>`
-            : ''
-        }
+    <div class="case-panel">
+      <div class="case-body">
+        <div class="case-copy">
+          <p class="question">${field('question')}</p>
+          <dl class="facts">${facts.join('')}</dl>
+          ${
+            project.url
+              ? `<a class="source" href="${link(project.url)}">${field('link')}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+          </a>`
+              : ''
+          }
+        </div>
+        ${demoPanel(copy.demo)}
       </div>
-      ${demoPanel(copy.demo)}
     </div>
   </details>`;
 }

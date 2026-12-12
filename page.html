@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style media="(prefers-reduced-motion: no-preference)">
+      @view-transition { navigation: auto; }
+    </style>
     <meta name="theme-color" content="#131617" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="{{locale}}" />
@@ -13,6 +16,17 @@
     {{alternates}}
     <link rel="alternate" hreflang="x-default" href="./index.html" />
     <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+    <script>
+      // Local files load the font through CSS without a cross-origin preload.
+      if (location.protocol !== 'file:') {
+        const font = document.createElement('link');
+        font.rel = 'preload';
+        font.as = 'font';
+        font.crossOrigin = 'anonymous';
+        font.href = './assets/rubik.woff2';
+        document.head.append(font);
+      }
+    </script>
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./engraving.js"></script>
@@ -51,7 +65,10 @@
         </div>
         <figure class="specimen">
           <div class="object-field">
-            <canvas class="engraving" data-outline="{{imageOutline}}" aria-hidden="true"></canvas>
+            <canvas class="engraving" aria-hidden="true"></canvas>
+            <svg class="metal-outline" viewBox="0 0 500 500" aria-hidden="true">
+              <path d="{{imageOutline}}" />
+            </svg>
             <img
               class="metal"
               src="./assets/{{image}}"
@@ -70,7 +87,7 @@
                 <path d="M210 16v300M30 54h360M75 277h270" stroke-dasharray="5 6" />
                 <path d="M51 46v16m318-16v16M146 292h128m-128-7v14m128-14v14" />
               </g>
-              <path class="v-face" d="M52 54h88l70 156 71-156h87L265 277H155Z" />
+              <path class="v-face" pathLength="1" d="M52 54h88l70 156 71-156h87L265 277H155Z" />
               <path class="edge-detail" d="M66 63h68l76 169 77-169h67M161 268h98" />
             </svg>
             <span class="register corner-a" aria-hidden="true"></span>

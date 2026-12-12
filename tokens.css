@@ -21,7 +21,11 @@
   --gap-columns: 24px;
   --text-md: 16px;
   --space-3xl: 24px;
+  --motion-quick: 120ms;
   --motion-short: 180ms;
+  --motion-panel: 320ms;
+  --motion-intro: 620ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @font-face {
   font-family: 'Rubik';
