@@ -1,0 +1,9 @@
+{
+  "name": "quevexvv-site",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
