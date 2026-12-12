@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
-import { loadData, render } from './render.mjs';
+import { loadData, pages, render } from './render.mjs';
 
 const data = loadData();
-for (const lang of ['ru', 'en']) {
+assert.deepEqual(pages, { en: 'index.html', ru: 'ru.html' });
+for (const lang of Object.keys(pages)) {
   const html = render(data, lang);
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes(`aria-current="page">${lang.toUpperCase()}</span>`));
-  assert(html.includes(lang === 'ru' ? '<a href="./en.html"' : '<a href="./index.html"'));
+  const other = lang === 'en' ? 'ru' : 'en';
+  assert(html.includes(`<a href="./${pages[other]}" hreflang="${other}"`));
+  for (const [code, file] of Object.entries({ ...pages, 'x-default': pages.en })) {
+    assert(html.includes(`<link rel="alternate" hreflang="${code}" href="./${file}"`));
+  }
   assert(!html.includes('{{'));
   assert.equal(html.match(/<details\b/g)?.length ?? 0, data.projects.length);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'));
