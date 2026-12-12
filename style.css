@@ -204,16 +204,26 @@ h1 {
   justify-items: center;
   height: clamp(340px, 34vw, 493px);
 }
-.metal {
+.metal,
+.metal-outline {
   width: 97%;
   height: 100%;
+  translate: var(--plate-offset, none);
+}
+.metal-outline {
+  fill: var(--color-paper);
+}
+.metal {
   object-fit: contain;
   mix-blend-mode: lighten;
 }
 .metal,
+.metal-outline,
 .section-drawing {
+  position: relative;
   grid-area: 1 / 1;
   min-height: 0;
+  min-width: 0;
 }
 .section-drawing {
   width: 88%;
@@ -249,7 +259,7 @@ h1 {
   border-bottom: 1px solid;
   border-right: 1px solid;
 }
-.specimen:has(#cut:checked) .metal {
+.specimen:has(#cut:checked) :is(.metal, .metal-outline) {
   visibility: hidden;
 }
 .specimen:has(#cut:checked) .section-drawing {
@@ -814,10 +824,6 @@ dd,
   height: 115%;
   pointer-events: none;
   mask-image: radial-gradient(ellipse 50% 50%, var(--color-ink) 44%, transparent 100%);
-}
-.section-drawing,
-.metal {
-  position: relative;
 }
 .specimen:has(#cut:checked) .engraving {
   opacity: 0.27;

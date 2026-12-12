@@ -47,7 +47,7 @@ Run `npm test` and `npm run build` after edits. Check both languages before open
 
 [build.mjs](build.mjs) renders both languages from [one template](page.html). The language switch, case studies, timetable filter and monogram views work without JavaScript.
 
-[engraving.js](engraving.js) draws the lines behind the monogram on a canvas. They follow the pointer, stop when it settles and stay still on touchscreens or when reduced motion is enabled. The optional `imageOutline` is an SVG path on a 500 × 500 grid that keeps the lines behind the artwork.
+[engraving.js](engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. The optional `imageOutline` is an SVG path on a 500 × 500 grid that moves with the V to hide the lines between its plates.
 
 ## Feedback and license
 

@@ -51,7 +51,10 @@
         </div>
         <figure class="specimen">
           <div class="object-field">
-            <canvas class="engraving" data-outline="{{imageOutline}}" aria-hidden="true"></canvas>
+            <canvas class="engraving" aria-hidden="true"></canvas>
+            <svg class="metal-outline" viewBox="0 0 500 500" aria-hidden="true">
+              <path d="{{imageOutline}}" />
+            </svg>
             <img
               class="metal"
               src="./assets/{{image}}"

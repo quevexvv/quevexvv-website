@@ -14,6 +14,7 @@ for (const lang of Object.keys(pages)) {
   }
   assert(!html.includes('{{'));
   assert.equal(html.match(/<details\b/g)?.length ?? 0, data.projects.length);
+  assert(html.includes(`<path d="${data.profile.imageOutline ?? ''}" />`));
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'));
 }
 
