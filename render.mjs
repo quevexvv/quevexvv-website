@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 
+export const pages = { en: 'index.html', ru: 'ru.html' };
+
 const template = readFileSync(new URL('./page.html', import.meta.url), 'utf8');
 
 export function loadData() {
@@ -108,11 +110,14 @@ export function render({ profile, projects, skills, ui }, lang) {
     return `<div><dt>${text(group[lang], 'skill group ' + lang)}</dt><dd><ul>${items.join('')}</ul></dd></div>`;
   });
   const markup = {
-    languageOptions: ['ru', 'en']
+    alternates: Object.entries(pages)
+      .map(([code, file]) => `<link rel="alternate" hreflang="${code}" href="./${file}" />`)
+      .join('\n    '),
+    languageOptions: Object.keys(pages)
       .map((code) => {
         const label = code.toUpperCase();
         if (code === lang) return `<span aria-current="page">${label}</span>`;
-        const file = code === 'ru' ? 'index.html' : 'en.html';
+        const file = pages[code];
         return `<a href="./${file}" hreflang="${code}" lang="${code}" aria-label="${text(ui[code].name, 'language name')}">${label}</a>`;
       })
       .join('<span aria-hidden="true">/</span>'),

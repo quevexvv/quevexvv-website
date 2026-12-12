@@ -108,5 +108,85 @@
         ]
       }
     }
+  },
+  {
+    "name": "Gemini CLI",
+    "url": "https://github.com/quevexvv/Gemini_CLI",
+    "en": {
+      "category": "Developer tool",
+      "question": "How can a coding assistant propose a change while I stay in control of my files?",
+      "role": "Developed an independent terminal client for Gemini",
+      "solution": "The client previews file edits and asks before writing a file or running a command.",
+      "result": "I can review the proposed change, reject it and keep working in the same conversation.",
+      "link": "Source code"
+    },
+    "ru": {
+      "category": "Инструмент разработчика",
+      "question": "Как поручить правку ИИ и сохранить контроль над файлами?",
+      "role": "Разработка независимого терминального клиента для Gemini",
+      "solution": "Клиент показывает правки до записи и запрашивает подтверждение перед изменением файла или запуском команды.",
+      "result": "Можно проверить предложение, отклонить его и продолжить работу в том же диалоге.",
+      "link": "Исходный код"
+    }
+  },
+  {
+    "name": "PingWin",
+    "url": "https://github.com/quevexvv/pingwin-website",
+    "en": {
+      "category": "Team website",
+      "question": "How do we keep the team’s skills in sync with individual profiles?",
+      "role": "Frontend and deployment for the Volga.TOP hackathon qualifier",
+      "solution": "I built member cards and a shared skills list in Vue. The list groups skills by category and removes duplicates from the team data.",
+      "result": "Editing a member’s profile updates the team overview. I also packaged the site with Docker and deployed it.",
+      "link": "Source code"
+    },
+    "ru": {
+      "category": "Командный сайт",
+      "question": "Как обновлять навыки команды вместе с профилями участников?",
+      "role": "Фронтенд и развёртывание сайта для отбора на хакатон «Волга.ТОП»",
+      "solution": "Я сделал карточки участников и общий список навыков на Vue. Список собирается из профилей, убирает повторы и группирует технологии по категориям.",
+      "result": "Достаточно изменить профиль участника, чтобы обновить список команды. Я также подготовил запуск через Docker и развернул сайт.",
+      "link": "Исходный код"
+    }
+  },
+  {
+    "name": "System Monitor",
+    "url": "https://github.com/quevexvv/System-Monitor",
+    "en": {
+      "category": "Linux desktop app",
+      "question": "What should a system monitor show when a sensor is missing?",
+      "role": "Developed a Linux monitor in Python and PySide6",
+      "solution": "Each source reports its own status. The code that collects metrics is separate from the Qt interface.",
+      "result": "A missing fan sensor shows up as unavailable while CPU, memory and disk readings remain visible.",
+      "link": "Source code"
+    },
+    "ru": {
+      "category": "Приложение для Linux",
+      "question": "Что показать в системном мониторе, если датчик недоступен?",
+      "role": "Разработка монитора для Linux на Python и PySide6",
+      "solution": "У каждого источника данных свой статус. Сбор метрик отделён от интерфейса на Qt.",
+      "result": "Если датчик оборотов вентилятора недоступен, приложение сообщает об этом и продолжает показывать загрузку процессора, памяти и диска.",
+      "link": "Исходный код"
+    }
+  },
+  {
+    "name": "Tail Thief",
+    "url": "https://github.com/quevexvv/FunFlow-Game",
+    "en": {
+      "category": "Unity game jam",
+      "question": "How could five people build one game while working on separate systems?",
+      "role": "Game core, scene integration and build for the FunFlow × TPU jam",
+      "solution": "The core defines interfaces for the run, inventory and player controls. I connected the team’s modules in the main Unity scene.",
+      "result": "We shipped a three-level museum heist game. The more loot you carry, the shorter each slide becomes.",
+      "link": "Source code"
+    },
+    "ru": {
+      "category": "Игра на Unity",
+      "question": "Как впятером собрать одну игру, работая над разными модулями?",
+      "role": "Ядро, интеграция сцены и сборка для геймджема FunFlow × ТПУ",
+      "solution": "В ядре определены интерфейсы для состояния забега, инвентаря и управления персонажем. Я связал модули команды в главной сцене Unity.",
+      "result": "Мы собрали игру из трёх уровней про ограбление музея. Чем тяжелее мешок с добычей, тем короче скольжение персонажа.",
+      "link": "Исходный код"
+    }
   }
 ]
