@@ -4,7 +4,7 @@
 
 My personal portfolio. I study in the TOP-IT program at Tomsk Polytechnic University and build developer tools and desktop apps. Each project starts with a question I had to answer, from how to skip one lecture to how to connect five people’s work in a Unity game.
 
-[GitHub profile](https://github.com/quevexvv) · [Project data](data/projects.json) · [MIT license](LICENSE)
+**[Visit the portfolio](https://quevexvv.github.io/quevexvv-website/)** · [GitHub profile](https://github.com/quevexvv) · [Project data](data/projects.json) · [MIT license](LICENSE)
 
 ![Portfolio home page with a layered metal V and an English and Russian language switch](docs/preview.png)
 
@@ -19,7 +19,11 @@ npm test
 npm run build
 ```
 
-Open `dist/index.html` for English or `dist/ru.html` for Russian. Both work directly from disk. To host the site, serve the contents of `dist/` as static files. The generated directory is ignored by Git.
+Open `dist/index.html` for English or `dist/ru.html` for Russian. Both work directly from disk.
+
+## Deployment
+
+[GitHub Actions](https://github.com/quevexvv/quevexvv-website/actions/workflows/check.yml) tests and builds each pull request. Every push to `main` runs the same checks and publishes the contents of `dist/` to GitHub Pages if they pass. Generated files stay out of Git.
 
 ## Edit the site
 
