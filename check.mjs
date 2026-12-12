@@ -17,4 +17,7 @@ assert(page.includes('&lt;test&gt;'));
 assert(!page.includes('class="proof'));
 assert(!render({ ...data, projects: [] }, 'ru').includes('#projects'));
 assert.throws(() => render({ ...data, projects: [{ ...example, url: 'javascript:void(0)' }] }, 'ru'), /HTTP/);
+assert(!render({ ...data, skills: [] }, 'ru').includes('#skills'));
+const skills = [{ ru: 'Tools', items: ['A & B', 'C++'] }];
+assert(render({ ...data, skills }, 'ru').includes('<li>A &amp; B</li><li>C++</li>'));
 console.log('Page checks passed');

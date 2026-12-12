@@ -4,7 +4,7 @@ const template = readFileSync(new URL('./page.html', import.meta.url), 'utf8');
 
 export function loadData() {
   const data = {};
-  for (const key of ['profile', 'projects', 'ui']) {
+  for (const key of ['profile', 'projects', 'skills', 'ui']) {
     const file = 'data/' + key + '.json';
     try {
       data[key] = JSON.parse(readFileSync(file, 'utf8'));
@@ -89,7 +89,7 @@ function projectCase(project, lang, ui, open) {
   </details>`;
 }
 
-export function render({ profile, projects, ui }, lang) {
+export function render({ profile, projects, skills, ui }, lang) {
   const person = profile[lang];
   const labels = ui[lang];
   const fields = {
@@ -103,7 +103,20 @@ export function render({ profile, projects, ui }, lang) {
     title: `${person.firstName} ${person.lastName} | ${person.role}`,
     focusHeading: labels.focus,
   };
+  const groups = skills.map((group) => {
+    const items = group.items.map((item) => `<li>${text(item, 'skill')}</li>`);
+    return `<div><dt>${text(group[lang], 'skill group ' + lang)}</dt><dd><ul>${items.join('')}</ul></dd></div>`;
+  });
   const markup = {
+    skillsLink: groups.length ? `<a href="#skills">${text(labels.skills, 'skills')}</a>` : '',
+    skillsSection: groups.length
+      ? `<section class="skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap editorial">
+        <h2 class="rail-title" id="skills-title">${text(labels.skills, 'skills')}</h2>
+        <dl class="skill-groups">${groups.join('\n')}</dl>
+      </div>
+    </section>`
+      : '',
     contactUrl: link(profile.contact.url),
     projectsLink: projects.length ? `<a href="#projects">${text(labels.projects, 'projects')}</a>` : '',
     cases: projects.length
