@@ -1,36 +1,52 @@
-# quevexvv
+<p align="right"><strong>EN</strong> / <a href="README.ru.md" lang="ru">RU</a></p>
 
-Личный сайт Вадима Воронина. Рассказываю, как подхожу к разработке, на примере двух своих проектов.
+# Vadim Voronin
 
-## Сборка
+My personal portfolio. I study in the TOP-IT program at Tomsk Polytechnic University and build developer tools and desktop apps. Each project starts with a question I had to answer, from how to skip one lecture to how to connect five people’s work in a Unity game.
 
-Нужен Node.js 18 или новее. В корне проекта выполните `npm run build` и откройте
-`dist/index.html` (EN) или `dist/ru.html` (RU). Устанавливать зависимости или запускать сервер не требуется.
-Для публикации используйте содержимое `dist/`. Проверки запускаются командой `npm test`.
+[GitHub profile](https://github.com/quevexvv) · [Project data](data/projects.json) · [MIT license](LICENSE)
 
-## Редактирование
+![Portfolio home page with a layered metal V and an English and Russian language switch](docs/preview.png)
 
-- `data/profile.json` хранит имя, описание, контакты, подписи к монограмме и темы раздела «Инженерный фокус».
-- `data/projects.json` задаёт проекты в порядке показа. Первый кейс открыт по умолчанию.
-- `data/skills.json` хранит группы навыков. Добавьте название технологии в массив `items` или скопируйте группу целиком.
-- `data/ui.json` содержит подписи навигации и элементов управления.
+## Run locally
 
-Для каждой записи заполняйте обе версии, `ru` и `en`. Имя проекта и URL общие.
-Скопируйте объект проекта внутри массива, отделите его запятой и замените значения.
-Поле `demo` можно убрать или выбрать пример со списком шагов (`steps`) либо расписанием
-(`schedule`). У проекта без публичной ссылки уберите `url` и `link`. Если список
-проектов пустой (`[]`), раздел и ссылка на него скрываются.
+Use Node.js 18 or later. The build uses only built-in Node.js modules.
 
-После правок заново выполните `npm run build`. Правки в `dist/` не сохраняются при сборке.
+```sh
+git clone https://github.com/quevexvv/quevexvv-website.git
+cd quevexvv-website
+npm test
+npm run build
+```
 
-## Фон первого экрана
+Open `dist/index.html` for English or `dist/ru.html` for Russian. Both work directly from disk. To host the site, serve the contents of `dist/` as static files. The generated directory is ignored by Git.
 
-В `data/profile.json` поле `image` задаёт имя квадратного изображения из `assets/`.
-Необязательное поле `imageOutline` хранит контур для отсечения линий фона в формате
-SVG path на сетке 500 × 500. При замене монограммы на прозрачное изображение
-можно убрать это поле и обновить описание `imageAlt` на обоих языках.
+## Edit the site
 
-За движение линий отвечает `engraving.js`. На сенсорных экранах и в режиме сокращённого
-движения фон статичен. Без JavaScript страница работает без линий.
+| File | What to change |
+| --- | --- |
+| [profile.json](data/profile.json) | Name, introduction, engineering focus, contact and artwork |
+| [projects.json](data/projects.json) | Case studies, repository links, examples and display order |
+| [skills.json](data/skills.json) | Skill groups and their shared lists of tools |
+| [ui.json](data/ui.json) | Navigation, controls and screen reader labels |
+| [tokens.css](tokens.css) | Colors, fonts, spacing and layout limits |
 
-Шрифт Rubik распространяется по [лицензии OFL](assets/Rubik-OFL.txt).
+To add a project, copy an object in `projects.json` and update its shared `name` and `url`. Fill in both `en` and `ru`. The first project opens by default.
+
+- Omit `demo` for a text-only case. The existing demos show how to render a sequence of steps or an interactive timetable.
+- For a project without a public link, omit `url` and both `link` labels.
+- An empty projects or skills array removes that section and its navigation link.
+
+Run `npm test` and `npm run build` after edits. Check both languages before opening a pull request.
+
+## How it works
+
+[build.mjs](build.mjs) renders both languages from [one template](page.html). The language switch, case studies, timetable filter and monogram views work without JavaScript.
+
+[engraving.js](engraving.js) draws the lines behind the monogram on a canvas. They follow the pointer, stop when it settles and stay still on touchscreens or when reduced motion is enabled. The optional `imageOutline` is an SVG path on a 500 × 500 grid that keeps the lines behind the artwork.
+
+## Feedback and license
+
+[Open an issue](https://github.com/quevexvv/quevexvv-website/issues) for a bug or translation correction. For layout problems, include the language, browser and viewport width.
+
+Released under the [MIT License](LICENSE). The bundled Rubik font is distributed under the [SIL Open Font License 1.1](assets/Rubik-OFL.txt).
