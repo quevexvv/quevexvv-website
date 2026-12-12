@@ -7,10 +7,10 @@
     "firstName": "Вадим",
     "lastName": "Воронин",
     "role": "Инженер-программист",
-    "description": "Подход Вадима Воронина к разработке, расширение для расписания ТПУ и настольный клиент VK Музыки.",
+    "description": "Вадим Воронин, инженер-программист и студент программы «ТОП-ИТ» Томского политеха. Инструменты для разработчиков, настольные приложения и командные проекты.",
     "intro": "Мне интересно, что происходит между нажатием кнопки и результатом.",
     "thesis": "Начинаю с того, что человек пытается сделать.",
-    "bio": "Я учусь на программе «ТОП-ИТ» в Томском политехе. Люблю задачи, в которых одна деталь меняет поведение всей программы. В расписании ТПУ, например, пропуск одной лекции относится к конкретной дате. Выбор «скрывать всегда» должен пережить перезагрузку.",
+    "bio": "Я учусь на программе «ТОП-ИТ» в Томском политехе. Пишу инструменты для разработчиков и настольные приложения. В команде делал игру для геймджема и сайт для хакатона. Мне нравятся вопросы, которые кажутся простыми, пока не сядешь за код. Если я пропущу лекцию сегодня, что должно остаться в расписании через неделю?",
     "focus": [
       { "title": "Состояние", "text": "Что сохранится после перезагрузки? Что действует только сегодня?" },
       {
@@ -22,7 +22,7 @@
         "text": "Если кнопка скачивания исчезнет, музыка должна продолжать играть."
       }
     ],
-    "contactText": "Исходники и последние изменения",
+    "contactText": "Открыт к стажировкам, командной работе и новым проектам.",
     "figure": "Профиль V",
     "imageAlt": "Буква V, собранная из серебристых пластин с одним медным слоем",
     "drawingAlt": "Сечение одной пластины. Два плеча сходятся в основании буквы V."
@@ -31,10 +31,10 @@
     "firstName": "Vadim",
     "lastName": "Voronin",
     "role": "Software engineer",
-    "description": "How I build software, from a browser extension for the TPU timetable to a desktop app for VK Music.",
+    "description": "Vadim Voronin, software engineer and TOP-IT student at Tomsk Polytechnic University. Explore my work on developer tools, desktop apps and team projects.",
     "intro": "I like figuring out what happens between a click and the result.",
     "thesis": "I start with what the person is trying to do.",
-    "bio": "I study in the TOP IT program at Tomsk Polytechnic University. I like problems where one small detail changes how the whole program behaves. In the TPU timetable, skipping a lecture applies to one date. Choosing “always hide” should survive a browser restart.",
+    "bio": "I study in the TOP-IT program at Tomsk Polytechnic University. I build developer tools and desktop apps, and I’ve worked on a game jam team and a hackathon website. I like questions that sound small until you write the code. If I skip a lecture today, what should my timetable show next week?",
     "focus": [
       {
         "title": "State",
@@ -49,7 +49,7 @@
         "text": "If the download button disappears, the music should keep playing."
       }
     ],
-    "contactText": "Source code and recent work",
+    "contactText": "I’m open to internships, collaborations and new projects.",
     "figure": "V profile",
     "imageAlt": "A letter V made of silver plates with a single copper layer",
     "drawingAlt": "Cross section of one plate. Two arms meet at the base of the V."
