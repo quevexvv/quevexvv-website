@@ -90,6 +90,10 @@
   hero.addEventListener('pointerleave', (event) => {
     if (event.pointerType === 'mouse') moveTo(rest);
   });
+  // Keep the monogram in place during the crossfade between locales.
+  window.addEventListener('pagereveal', (event) => {
+    if (event.viewTransition) field.style.setProperty('--motion-intro', '0s');
+  });
   window.addEventListener('blur', reset);
   document.addEventListener('visibilitychange', reset);
   motion.addEventListener('change', reset);

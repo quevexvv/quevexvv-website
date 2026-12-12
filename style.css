@@ -190,10 +190,6 @@ h1 {
   font-size: 16px;
   font-weight: 500;
 }
-.primary:active,
-.modes label:active span {
-  transform: translateY(1px);
-}
 .specimen {
   min-width: 0;
 }
@@ -316,12 +312,6 @@ h1 {
   }
   .primary:hover {
     background: var(--color-focus);
-  }
-  .primary .icon {
-    transition: transform var(--motion-short) ease-out;
-  }
-  .primary:hover .icon {
-    transform: translateY(2px);
   }
 }
 @media (max-width: 760px) {
@@ -839,6 +829,13 @@ dd,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-short);
+  }
+
   .engraving {
     animation: reveal-lines var(--motion-intro) ease-out;
     transition: opacity var(--motion-short) ease-out;
@@ -871,8 +868,36 @@ dd,
     transition: stroke-dashoffset var(--motion-panel) ease-out;
   }
 
+  .mast a {
+    transition: color var(--motion-quick) ease-out;
+  }
+  .modes span {
+    transition:
+      color var(--motion-quick) ease-out,
+      background-color var(--motion-quick) ease-out,
+      border-color var(--motion-quick) ease-out,
+      transform var(--motion-quick) ease-out;
+  }
+  .primary {
+    transition:
+      background-color var(--motion-short) ease-out,
+      transform var(--motion-quick) ease-out;
+  }
+  .primary:active,
+  .modes label:active span {
+    transform: translateY(1px);
+  }
+  .icon,
   .expand::after {
     transition: transform var(--motion-short) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .primary:hover .icon {
+      transform: translateY(2px);
+    }
+    :is(.git, .source, .contact-link):hover .icon {
+      transform: translate(2px, -2px);
+    }
   }
   .current,
   .skipped {
