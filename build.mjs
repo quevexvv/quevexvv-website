@@ -9,6 +9,7 @@ const en = render(data, 'en');
 mkdirSync('dist/assets', { recursive: true });
 for (const file of [
   'style.css',
+  'engraving.js',
   'tokens.css',
   'assets/mark.svg',
   'assets/rubik.woff2',
