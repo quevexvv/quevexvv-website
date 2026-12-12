@@ -1,5 +1,7 @@
 {
   "ru": {
+    "name": "Русский",
+    "language": "Язык страницы",
     "skip": "К содержанию",
     "top": "к началу",
     "navigation": "Основная навигация",
@@ -16,5 +18,25 @@
     "focus": "Инженерный фокус",
     "skills": "Навыки",
     "contact": "Контакт"
+  },
+  "en": {
+    "name": "English",
+    "skip": "Skip to content",
+    "top": "back to top",
+    "navigation": "Main navigation",
+    "approach": "Approach",
+    "projects": "Projects",
+    "cta": "How I work",
+    "view": "Monogram view",
+    "volume": "3D",
+    "section": "Section",
+    "selected": "Selected projects",
+    "role": "My role",
+    "solution": "Solution",
+    "result": "Result",
+    "focus": "Engineering focus",
+    "skills": "Skills",
+    "contact": "Contact",
+    "language": "Language"
   }
 }
