@@ -870,4 +870,42 @@ dd,
     stroke-dashoffset: 0;
     transition: stroke-dashoffset var(--motion-panel) ease-out;
   }
+
+  .expand::after {
+    transition: transform var(--motion-short) var(--ease-out);
+  }
+  .current,
+  .skipped {
+    animation: lesson-change var(--motion-short) var(--ease-out);
+  }
+  @keyframes lesson-change {
+    from { opacity: 0.3; transform: translateY(3px); }
+  }
+
+  /* Keep native disclosure and keyboard handling, even without transitions. */
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .case::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition:
+        grid-template-rows var(--motion-short) ease-in,
+        content-visibility var(--motion-short) allow-discrete;
+    }
+    .case[open]::details-content {
+      grid-template-rows: 1fr;
+      transition-duration: var(--motion-panel);
+      transition-timing-function: var(--ease-out);
+    }
+    .case-panel {
+      min-height: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      opacity: 0;
+      transition: opacity var(--motion-short) ease-in;
+    }
+    .case[open] .case-panel {
+      opacity: 1;
+      transition: opacity var(--motion-short) ease-out;
+    }
+  }
 }
