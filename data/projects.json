@@ -16,8 +16,39 @@
         "skipped": "Пропущена",
         "weeks": ["Эта неделя", "Через неделю"],
         "lessons": [
-          { "time": "08:30", "name": "Лекция" },
-          { "time": "10:25", "name": "Практика" }
+          {
+            "time": "08:30",
+            "name": "Лекция"
+          },
+          {
+            "time": "10:25",
+            "name": "Практика"
+          }
+        ]
+      }
+    },
+    "en": {
+      "category": "Browser extension",
+      "question": "How do I skip one class without changing next week’s timetable?",
+      "role": "Built the extension",
+      "solution": "The browser stores recurring rules for a student group separately from exceptions for a specific date.",
+      "result": "The same rules work on both TPU timetable sites.",
+      "link": "Extension source code",
+      "demo": {
+        "type": "schedule",
+        "title": "Try the filter",
+        "action": "Skip the first class",
+        "skipped": "Skipped",
+        "weeks": ["This week", "Next week"],
+        "lessons": [
+          {
+            "time": "08:30",
+            "name": "Lecture"
+          },
+          {
+            "time": "10:25",
+            "name": "Seminar"
+          }
         ]
       }
     }
@@ -36,9 +67,44 @@
         "type": "steps",
         "title": "Путь команды сохранения",
         "steps": [
-          { "title": "Плеер VK", "text": "Текущий трек" },
-          { "title": "Адаптер", "text": "Запрос источника" },
-          { "title": "Electron", "text": "Запись файла" }
+          {
+            "title": "Плеер VK",
+            "text": "Текущий трек"
+          },
+          {
+            "title": "Адаптер",
+            "text": "Запрос источника"
+          },
+          {
+            "title": "Electron",
+            "text": "Запись файла"
+          }
+        ]
+      }
+    },
+    "en": {
+      "category": "Desktop app",
+      "question": "How can I give the familiar VK player its own window?",
+      "role": "Built the Electron app",
+      "solution": "The web player handles playback. An adapter adds a download action for the current track.",
+      "result": "The player runs in its own window and saves supported tracks to a folder of your choice.",
+      "link": "App source code",
+      "demo": {
+        "type": "steps",
+        "title": "How a download works",
+        "steps": [
+          {
+            "title": "VK player",
+            "text": "Current track"
+          },
+          {
+            "title": "Adapter",
+            "text": "Request audio source"
+          },
+          {
+            "title": "Electron",
+            "text": "Save file"
+          }
         ]
       }
     }

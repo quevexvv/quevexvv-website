@@ -96,7 +96,7 @@ export function render({ profile, projects, skills, ui }, lang) {
     ...labels,
     ...person,
     lang,
-    locale: 'ru_RU',
+    locale: lang === 'ru' ? 'ru_RU' : 'en_US',
     handle: profile.handle,
     contactLabel: profile.contact.label,
     image: profile.image,
@@ -108,6 +108,14 @@ export function render({ profile, projects, skills, ui }, lang) {
     return `<div><dt>${text(group[lang], 'skill group ' + lang)}</dt><dd><ul>${items.join('')}</ul></dd></div>`;
   });
   const markup = {
+    languageOptions: ['ru', 'en']
+      .map((code) => {
+        const label = code.toUpperCase();
+        if (code === lang) return `<span aria-current="page">${label}</span>`;
+        const file = code === 'ru' ? 'index.html' : 'en.html';
+        return `<a href="./${file}" hreflang="${code}" lang="${code}" aria-label="${text(ui[code].name, 'language name')}">${label}</a>`;
+      })
+      .join('<span aria-hidden="true">/</span>'),
     skillsLink: groups.length ? `<a href="#skills">${text(labels.skills, 'skills')}</a>` : '',
     skillsSection: groups.length
       ? `<section class="skills" id="skills" aria-labelledby="skills-title">

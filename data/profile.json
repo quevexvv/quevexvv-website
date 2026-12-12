@@ -12,12 +12,45 @@
     "bio": "Я учусь на программе «ТОП-ИТ» в Томском политехе. Люблю задачи, в которых одна деталь меняет поведение всей программы. В расписании ТПУ, например, пропуск одной лекции относится к конкретной дате. Выбор «скрывать всегда» должен пережить перезагрузку.",
     "focus": [
       { "title": "Состояние", "text": "Что сохранится после перезагрузки? Что действует только сегодня?" },
-      { "title": "Границы системы", "text": "Где заканчивается ответственность страницы и начинается ответственность приложения?" },
-      { "title": "Отказоустойчивость", "text": "Если кнопка скачивания исчезнет, музыка должна продолжать играть." }
+      {
+        "title": "Границы системы",
+        "text": "Где заканчивается ответственность страницы и начинается ответственность приложения?"
+      },
+      {
+        "title": "Отказоустойчивость",
+        "text": "Если кнопка скачивания исчезнет, музыка должна продолжать играть."
+      }
     ],
     "contactText": "Исходники и последние изменения",
     "figure": "Профиль V",
     "imageAlt": "Буква V, собранная из серебристых пластин с одним медным слоем",
     "drawingAlt": "Сечение одной пластины. Два плеча сходятся в основании буквы V."
+  },
+  "en": {
+    "firstName": "Vadim",
+    "lastName": "Voronin",
+    "role": "Software engineer",
+    "description": "How I build software, from a browser extension for the TPU timetable to a desktop app for VK Music.",
+    "intro": "I like figuring out what happens between a click and the result.",
+    "thesis": "I start with what the person is trying to do.",
+    "bio": "I study in the TOP IT program at Tomsk Polytechnic University. I like problems where one small detail changes how the whole program behaves. In the TPU timetable, skipping a lecture applies to one date. Choosing “always hide” should survive a browser restart.",
+    "focus": [
+      {
+        "title": "State",
+        "text": "What persists after a reload? What applies only today?"
+      },
+      {
+        "title": "System boundaries",
+        "text": "Where does the web page’s job end and the desktop app’s begin?"
+      },
+      {
+        "title": "Resilience",
+        "text": "If the download button disappears, the music should keep playing."
+      }
+    ],
+    "contactText": "Source code and recent work",
+    "figure": "V profile",
+    "imageAlt": "A letter V made of silver plates with a single copper layer",
+    "drawingAlt": "Cross section of one plate. Two arms meet at the base of the V."
   }
 }

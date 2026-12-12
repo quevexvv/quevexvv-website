@@ -315,9 +315,6 @@ h1 {
   .mast {
     min-height: 70px;
   }
-  .mast nav {
-    gap: 20px;
-  }
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
@@ -758,21 +755,54 @@ dd,
   }
 }
 @media (max-width: 640px) {
-  .mast {
-    flex-wrap: wrap;
-    gap: 0;
-    padding-block: 8px 4px;
-  }
-  .mast nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 6px;
-  }
   .hero {
     padding-top: 32px;
   }
   .skill-groups {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-subtle);
+}
+.language a,
+.language [aria-current] {
+  display: grid;
+  min-height: 44px;
+  min-width: 36px;
+  place-items: center;
+  color: var(--color-muted);
+}
+.language [aria-current] {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+@media (max-width: 1050px) {
+  .mast {
+    gap: 16px;
+  }
+  .mast nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .mast {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-block: 8px 4px;
+  }
+  .language {
+    margin-left: auto;
+  }
+  .mast nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
   }
 }
