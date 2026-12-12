@@ -312,9 +312,6 @@ h1 {
   }
 }
 @media (max-width: 760px) {
-  .profession {
-    display: none;
-  }
   .mast {
     min-height: 70px;
   }
@@ -346,12 +343,7 @@ h1 {
   :root {
     --gutter: 20px;
   }
-  .mast {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
   .mast nav {
-    gap: 12px;
     font-size: 14px;
   }
   .wordmark {
@@ -364,11 +356,7 @@ h1 {
 }
 @media (max-width: 359px) {
   .mast nav {
-    gap: 8px;
     font-size: 13px;
-  }
-  .wordmark > svg {
-    display: none;
   }
   .modes span {
     padding-inline: 8px;
@@ -663,12 +651,6 @@ input:disabled {
   }
 }
 @media (max-width: 760px) {
-  .mobile-role {
-    display: block;
-    font-size: 15px;
-    color: var(--color-accent);
-    margin-top: 12px;
-  }
   .editorial,
   .case-body {
     grid-template-columns: minmax(0, 1fr);
@@ -727,6 +709,70 @@ input:disabled {
     gap: 8px;
   }
 }
-dt, dd, .route li, .contact-link {
+dt,
+dd,
+.route li,
+.contact-link {
   overflow-wrap: anywhere;
+}
+
+.skills {
+  padding-bottom: clamp(56px, 6vw, 88px);
+}
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap-columns);
+}
+.skill-groups > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-rule);
+}
+.skill-groups dt {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+.skill-groups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: clamp(19px, 1.65vw, 24px);
+  letter-spacing: -0.02em;
+}
+.skill-groups li:not(:last-child)::after {
+  content: ',';
+  margin-right: 0.28em;
+}
+@media (max-width: 960px) {
+  .profession {
+    display: none;
+  }
+  .mobile-role {
+    display: block;
+    font-size: 15px;
+    color: var(--color-accent);
+    margin-top: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .mast {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-block: 8px 4px;
+  }
+  .mast nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .hero {
+    padding-top: 32px;
+  }
+  .skill-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
 }
