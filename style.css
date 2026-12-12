@@ -787,7 +787,7 @@ dd,
     gap: 16px;
   }
   .mast nav {
-    gap: 18px;
+    gap: 16px;
   }
 }
 @media (max-width: 760px) {
@@ -803,6 +803,28 @@ dd,
     order: 1;
     width: 100%;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
+  }
+}
+
+.engraving {
+  position: absolute;
+  inset: -10% auto auto -24%;
+  width: 134%;
+  height: 115%;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 50% 50%, var(--color-ink) 44%, transparent 100%);
+}
+.section-drawing,
+.metal {
+  position: relative;
+}
+.specimen:has(#cut:checked) .engraving {
+  opacity: 0.27;
+}
+@media (max-width: 760px) {
+  .engraving {
+    width: 108%;
+    left: -4%;
   }
 }

@@ -125,6 +125,7 @@ export function render({ profile, projects, skills, ui }, lang) {
       </div>
     </section>`
       : '',
+    imageOutline: profile.imageOutline ? text(profile.imageOutline, 'imageOutline') : '',
     contactUrl: link(profile.contact.url),
     projectsLink: projects.length ? `<a href="#projects">${text(labels.projects, 'projects')}</a>` : '',
     cases: projects.length
