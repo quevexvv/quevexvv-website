@@ -4,7 +4,7 @@
 
 Мой сайт-визитка. Учусь на программе «ТОП-ИТ» Томского политеха, пишу инструменты для разработчиков и настольные приложения. Каждый проект начинается с вопроса, который мне пришлось решить. Как убрать из расписания одну лекцию? Как объединить работу пяти человек в одной игре на Unity?
 
-**[Открыть сайт](https://quevexvv.github.io/quevexvv-website/ru/)** · [Профиль на GitHub](https://github.com/quevexvv) · [Данные проектов](data/projects.json) · [Лицензия MIT](LICENSE)
+**[Открыть сайт](https://quevexvv.github.io/ru/)** · [Профиль на GitHub](https://github.com/quevexvv) · [Данные проектов](data/projects.json) · [Лицензия MIT](LICENSE)
 
 ![Вадим Воронин, инженер-программист. Рядом металлическая V с переключателем «Объём» и «Сечение»](docs/preview-ru.webp)
 
@@ -13,19 +13,21 @@
 Нужен Node.js 22.13 или новее и npm.
 
 ```sh
-git clone https://github.com/quevexvv/quevexvv-website.git
-cd quevexvv-website
+git clone https://github.com/quevexvv/quevexvv.github.io.git
+cd quevexvv.github.io
 npm ci
 npm test
 npm run build
 npm run preview
 ```
 
-Откройте [английскую](http://localhost:4173/quevexvv-website/) или [русскую](http://localhost:4173/quevexvv-website/ru/) страницу. После правок повторите сборку.
+Откройте [английскую](http://localhost:4173/) или [русскую](http://localhost:4173/ru/) страницу. После правок повторите сборку.
 
 ## Публикация
 
-[GitHub Actions](https://github.com/quevexvv/quevexvv-website/actions/workflows/check.yml) запускает тесты и сборку для каждого PR. При каждом пуше в `main` после успешных проверок GitHub Actions публикует содержимое `dist/` на GitHub Pages. Git игнорирует эту папку.
+[GitHub Actions](https://github.com/quevexvv/quevexvv.github.io/actions/workflows/check.yml) запускает тесты и сборку для каждого PR. При каждом пуше в `main` после успешных проверок GitHub Actions публикует содержимое `dist/` на GitHub Pages. Для повторной публикации можно запустить тот же процесс вручную из ветки `main`. Git игнорирует папку `dist/`.
+
+Старые ссылки `/quevexvv-website/`, `/quevexvv-website/ru/` и `/quevexvv-website/ru.html` перенаправляют на соответствующую языковую версию по новому адресу.
 
 ## Редактирование
 
@@ -58,6 +60,6 @@ npm run preview
 
 ## Обратная связь и лицензия
 
-Об ошибке или неточности перевода можно [сообщить в Issues](https://github.com/quevexvv/quevexvv-website/issues). Если проблема в вёрстке, укажите язык, браузер и ширину окна.
+Об ошибке или неточности перевода можно [сообщить в Issues](https://github.com/quevexvv/quevexvv.github.io/issues). Если проблема в вёрстке, укажите язык, браузер и ширину окна.
 
 Проект распространяется по [лицензии MIT](LICENSE). Для шрифта Rubik действует [SIL Open Font License 1.1](public/assets/Rubik-OFL.txt).

@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node check.mjs",
-    "preview": "vite preview --base /quevexvv-website/"
+    "preview": "vite preview"
   },
   "engines": {
     "node": ">=22.13"
