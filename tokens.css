@@ -1,30 +1,31 @@
 :root {
   color-scheme: dark;
-  --color-paper: #131617;
+  --color-paper: #101314;
   --color-paper-2: #1b1e20;
   --color-ink: #f0eee9;
   --color-muted: #b6b9b8;
   --color-subtle: #9a9f9f;
   --color-rule: #404646;
-  --color-fine: #2b3030;
-  --color-accent: #ecc194;
+  --color-accent: #f1b680;
   --color-accent-ink: #261b12;
-  --color-focus: #ffd2a5;
-  --color-light: #deddd5;
+  --color-focus-on-dark: #ffd2a5;
+  --color-focus: var(--color-focus-on-dark);
+  --color-light: #efede6;
   --color-dark-ink: #202526;
   --color-light-rule: #a9ada6;
   --color-light-muted: #464d4b;
   --font-display: 'Rubik', system-ui, sans-serif;
   --font-body: var(--font-display);
-  --container: 1456px;
+  --container: 1536px;
   --gutter: clamp(24px, 5vw, 72px);
   --gap-columns: 24px;
   --text-md: 16px;
   --space-3xl: 24px;
-  --motion-quick: 120ms;
   --motion-short: 180ms;
-  --motion-panel: 320ms;
-  --motion-intro: 620ms;
+  --motion-cut: 680ms;
+  --mast: 88px;
+  --color-copper: #945022;
+  --color-empty: transparent;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @font-face {

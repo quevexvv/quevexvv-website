@@ -7,7 +7,7 @@
     "navigation": "Основная навигация",
     "approach": "Подход",
     "projects": "Проекты",
-    "cta": "Как я работаю",
+    "cta": "Смотреть проекты",
     "view": "Вид монограммы",
     "volume": "Объём",
     "section": "Сечение",
@@ -17,7 +17,12 @@
     "result": "Результат",
     "focus": "Инженерный фокус",
     "skills": "Навыки",
-    "contact": "Контакт"
+    "contact": "Контакт",
+    "install": "Установить в Firefox",
+    "sourceFile": "Открыть файл",
+    "before": "До пропуска",
+    "after": "После",
+    "back": "К началу"
   },
   "en": {
     "name": "English",
@@ -26,9 +31,9 @@
     "navigation": "Main navigation",
     "approach": "Approach",
     "projects": "Projects",
-    "cta": "How I work",
+    "cta": "View projects",
     "view": "Monogram view",
-    "volume": "3D",
+    "volume": "Solid",
     "section": "Section",
     "selected": "Selected projects",
     "role": "My role",
@@ -37,6 +42,11 @@
     "focus": "Engineering focus",
     "skills": "Skills",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "install": "Install in Firefox",
+    "sourceFile": "View source file",
+    "before": "Before",
+    "after": "After",
+    "back": "Back to top"
   }
 }

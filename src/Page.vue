@@ -15,7 +15,7 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <meta name="theme-color" content="#131617" />
+      <meta name="theme-color" content="#101314" />
       <meta property="og:type" content="website" />
       <meta property="og:locale" :content="lang === 'ru' ? 'ru_RU' : 'en_US'" />
       <meta property="og:title" :content="title" />
@@ -38,15 +38,13 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
           </svg>
           {{ profile.handle }}
         </a>
-        <span class="profession">{{ person.role }}</span>
-        <nav :aria-label="labels.navigation">
-          <a href="#approach">{{ labels.approach }}</a>
+        <button hidden class="menu-toggle" type="button" aria-controls="navigation" :aria-label="labels.navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20" /></svg>
+        </button>
+        <nav id="navigation" :aria-label="labels.navigation">
           <a v-if="projects.length" href="#projects">{{ labels.projects }}</a>
+          <a href="#approach">{{ labels.approach }}</a>
           <a v-if="skills.length" href="#skills">{{ labels.skills }}</a>
-          <a class="git" :href="profile.contact.url">
-            {{ profile.contact.label }}
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
-          </a>
         </nav>
         <div class="language" role="group" :aria-label="labels.language">
           <template v-for="(file, code, index) in pages" :key="code">
@@ -55,19 +53,32 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
             <a v-else :href="'./' + file" :hreflang="code" :lang="code" :aria-label="ui[code].name">{{ code.toUpperCase() }}</a>
           </template>
         </div>
+        <a class="git" :href="profile.contact.url">
+          {{ profile.contact.label }}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+        </a>
       </header>
       <main id="main">
         <section class="wrap hero" aria-labelledby="name">
-          <div class="hero-copy">
+          <div class="identity">
             <h1 id="name">{{ person.firstName }} <br />{{ person.lastName }}</h1>
-            <span class="mobile-role">{{ person.role }}</span>
+            <p class="profession">{{ person.role }}</p>
+          </div>
+          <div class="hero-copy">
             <p class="intro">{{ person.intro }}</p>
-            <a class="primary" href="#approach">
-              {{ labels.cta }}
+            <a class="primary" :href="projects.length ? '#projects' : '#approach'">
+              {{ projects.length ? labels.cta : labels.approach }}
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg>
             </a>
           </div>
           <Monogram :profile="profile" :person="person" :labels="labels" />
+        </section>
+        <section v-if="projects.length" id="projects" class="work" aria-labelledby="work-title">
+          <div class="wrap">
+            <div class="work-head"><h2 id="work-title">{{ labels.selected }}</h2></div>
+            <ProjectCase v-for="(project, index) in projects" :key="project.name"
+              :project="project" :lang="lang" :labels="labels" :first="index === 0" />
+          </div>
         </section>
         <section id="approach" class="approach" aria-labelledby="approach-label">
           <div class="wrap editorial">
@@ -76,13 +87,6 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
               <h2 class="thesis" id="approach-label">{{ person.thesis }}</h2>
               <p class="bio">{{ person.bio }}</p>
             </div>
-          </div>
-        </section>
-        <section v-if="projects.length" id="projects" class="work" aria-labelledby="work-title">
-          <div class="wrap">
-            <div class="work-head"><h2 id="work-title">{{ labels.selected }}</h2></div>
-            <ProjectCase v-for="(project, index) in projects" :key="project.name"
-              :project="project" :lang="lang" :labels="labels" :first="index === 0" />
           </div>
         </section>
         <section class="focus-block" aria-labelledby="focus-title">
@@ -117,6 +121,10 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
             </a>
           </div>
+          <a class="back" href="#top">
+            {{ labels.back }}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6" /></svg>
+          </a>
         </div>
       </footer>
     </body>

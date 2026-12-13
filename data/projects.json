@@ -4,189 +4,220 @@
     "url": "https://github.com/quevexvv/clean-timetable",
     "ru": {
       "category": "Расширение браузера",
-      "question": "Как убрать одну пару и сохранить расписание на следующую неделю?",
-      "role": "Разработка расширения",
-      "solution": "Правило для всей группы и исключение для конкретной даты хранятся отдельно, в браузере.",
-      "result": "Один набор правил работает на двух сайтах расписания ТПУ.",
+      "question": "Как пропустить одну лекцию и сохранить расписание на следующую неделю?",
+      "role": "Разработал расширение для студентов ТПУ.",
+      "solution": "Для постоянного правила я сопоставляю группу, предмет, преподавателей и тип занятия. Для разового пропуска добавляю дату и время начала.",
+      "result": "Оба сайта расписания ТПУ используют один набор правил из браузера.",
       "link": "Код расширения",
-      "demo": {
-        "type": "schedule",
-        "title": "Пример фильтрации",
-        "action": "Пропустить первую пару",
-        "skipped": "Пропущена",
-        "weeks": ["Эта неделя", "Через неделю"],
-        "lessons": [
-          {
-            "time": "08:30",
-            "name": "Лекция"
-          },
-          {
-            "time": "10:25",
-            "name": "Практика"
-          }
-        ]
-      }
+      "caption": "Тестовое расписание до и после пропуска лекции в среду. Лабораторная осталась."
     },
     "en": {
       "category": "Browser extension",
-      "question": "How do I skip one class without changing next week’s timetable?",
-      "role": "Built the extension",
-      "solution": "The browser stores recurring rules for a student group separately from exceptions for a specific date.",
-      "result": "The same rules work on both TPU timetable sites.",
+      "question": "How do I skip one lecture without changing next week’s timetable?",
+      "role": "I built a browser extension for TPU students.",
+      "solution": "A recurring rule matches the group, subject, instructors and class type. For a single skip I add the date and start time.",
+      "result": "Both TPU timetable sites use the same rules stored in the browser.",
       "link": "Extension source code",
-      "demo": {
-        "type": "schedule",
-        "title": "Try the filter",
-        "action": "Skip the first class",
-        "skipped": "Skipped",
-        "weeks": ["This week", "Next week"],
-        "lessons": [
-          {
-            "time": "08:30",
-            "name": "Lecture"
-          },
-          {
-            "time": "10:25",
-            "name": "Seminar"
-          }
-        ]
+      "caption": "Test timetable before and after skipping Wednesday’s lecture. The lab stays."
+    },
+    "install": "https://addons.mozilla.org/en-US/firefox/addon/clean-timetable-for-tpu/",
+    "images": [
+      {
+        "file": "before-class.webp",
+        "width": 537,
+        "height": 1206,
+        "en": "Wednesday before filtering. The lecture menu offers a one-time skip.",
+        "ru": "Среда до фильтрации. В меню лекции можно выбрать «Пропустить пару»."
+      },
+      {
+        "file": "after-class.webp",
+        "width": 537,
+        "height": 1206,
+        "en": "After skipping the lecture, the lab below it is still on the timetable.",
+        "ru": "После пропуска лекции лабораторная по тому же предмету осталась."
       }
-    }
+    ]
   },
   {
     "name": "VK Music Desktop",
     "url": "https://github.com/quevexvv/music-player",
     "ru": {
       "category": "Настольное приложение",
-      "question": "Как оставить привычный плеер и дать ему собственное окно?",
-      "role": "Разработка клиента на Electron",
-      "solution": "Музыкальная страница отвечает за воспроизведение. Адаптер добавляет действие для текущего трека.",
-      "result": "Плеером можно пользоваться в отдельном окне и сохранять поддерживаемые треки в выбранную папку.",
+      "question": "Как сохранить трек и не вмешаться в работу плеера?",
+      "role": "Сделал настольный клиент на Electron для VK Музыки.",
+      "solution": "Воспроизведение оставил веб-плееру. Адаптер определяет текущий трек и передаёт запрос на сохранение в Electron.",
+      "result": "Воспроизведение не зависит от кнопки скачивания. Поддерживаемые треки можно сохранить в выбранную папку.",
       "link": "Код приложения",
-      "demo": {
-        "type": "steps",
-        "title": "Путь команды сохранения",
-        "steps": [
-          {
-            "title": "Плеер VK",
-            "text": "Текущий трек"
-          },
-          {
-            "title": "Адаптер",
-            "text": "Запрос источника"
-          },
-          {
-            "title": "Electron",
-            "text": "Запись файла"
-          }
-        ]
-      }
+      "caption": "Как приложение сохраняет трек"
     },
     "en": {
       "category": "Desktop app",
-      "question": "How can I give the familiar VK player its own window?",
-      "role": "Built the Electron app",
-      "solution": "The web player handles playback. An adapter adds a download action for the current track.",
-      "result": "The player runs in its own window and saves supported tracks to a folder of your choice.",
+      "question": "How can a desktop app save a track without taking over playback?",
+      "role": "I built the Electron client around VK’s web player.",
+      "solution": "The page plays music. An adapter identifies the current track and passes the save request to Electron.",
+      "result": "Playback stays independent of the download button. Supported tracks go to a folder you choose.",
       "link": "App source code",
-      "demo": {
-        "type": "steps",
-        "title": "How a download works",
-        "steps": [
-          {
-            "title": "VK player",
-            "text": "Current track"
-          },
-          {
-            "title": "Adapter",
-            "text": "Request audio source"
-          },
-          {
-            "title": "Electron",
-            "text": "Save file"
-          }
-        ]
+      "caption": "How the app saves a track"
+    },
+    "source": "https://github.com/quevexvv/music-player/blob/12aff39073eec799baad9a65d9c562e1ee51d191/src/main/vk/save-track.ts",
+    "trace": [
+      {
+        "symbol": "readSnapshot",
+        "en": "Validate the track data",
+        "ru": "Проверить данные трека"
+      },
+      {
+        "symbol": "resolveTrack",
+        "en": "Find the audio source",
+        "ru": "Найти источник аудио"
+      },
+      {
+        "symbol": "publishTrack",
+        "en": "Write a temporary file, then choose a free name",
+        "ru": "Записать временный файл и подобрать свободное имя"
       }
-    }
+    ]
   },
   {
     "name": "Gemini CLI",
     "url": "https://github.com/quevexvv/Gemini_CLI",
     "en": {
       "category": "Developer tool",
-      "question": "How can a coding assistant propose a change while I stay in control of my files?",
-      "role": "Developed an independent terminal client for Gemini",
-      "solution": "The client previews file edits and asks before writing a file or running a command.",
-      "result": "I can review the proposed change, reject it and keep working in the same conversation.",
-      "link": "Source code"
+      "question": "How do I review an AI edit before it touches my files?",
+      "role": "I built an independent terminal client for Gemini.",
+      "solution": "The client prepares the edits and shows a diff. It asks for approval before writing files or running a command.",
+      "result": "I can reject a change and keep working in the same conversation.",
+      "link": "Source code",
+      "caption": "What happens before a write"
     },
     "ru": {
       "category": "Инструмент разработчика",
-      "question": "Как поручить правку ИИ и сохранить контроль над файлами?",
-      "role": "Разработка независимого терминального клиента для Gemini",
-      "solution": "Клиент показывает правки до записи и запрашивает подтверждение перед изменением файла или запуском команды.",
-      "result": "Можно проверить предложение, отклонить его и продолжить работу в том же диалоге.",
-      "link": "Исходный код"
-    }
+      "question": "Как проверить правку ИИ до записи в файл?",
+      "role": "Разработал независимый терминальный клиент для Gemini.",
+      "solution": "Клиент готовит правки и показывает разницу между версиями. Перед записью или запуском команды он запрашивает подтверждение.",
+      "result": "Можно отклонить правку и продолжить работу в том же диалоге.",
+      "link": "Исходный код",
+      "caption": "Что происходит перед записью"
+    },
+    "source": "https://github.com/quevexvv/Gemini_CLI/blob/40ca9c20f0590a7c9c61accf199f03011f42e67c/gemini_cli/tools/local/write_set.py",
+    "trace": [
+      {
+        "symbol": "changes.propose",
+        "en": "Prepare a change for each file",
+        "ru": "Подготовить правку для каждого файла"
+      },
+      {
+        "symbol": "approve",
+        "en": "Stop if the user declines",
+        "ru": "Остановиться при отказе пользователя"
+      },
+      {
+        "symbol": "changes.validate",
+        "en": "Check file versions again before writing",
+        "ru": "Повторно проверить версии файлов"
+      }
+    ]
   },
   {
     "name": "PingWin",
     "url": "https://github.com/quevexvv/pingwin-website",
     "en": {
       "category": "Team website",
-      "question": "How do we keep the team’s skills in sync with individual profiles?",
-      "role": "Frontend and deployment for the Volga.TOP hackathon qualifier",
-      "solution": "I built member cards and a shared skills list in Vue. The list groups skills by category and removes duplicates from the team data.",
-      "result": "Editing a member’s profile updates the team overview. I also packaged the site with Docker and deployed it.",
-      "link": "Source code"
+      "question": "How do we keep team skills in sync with individual profiles?",
+      "role": "I built the frontend and deployed it with Docker for the Volga.TOP qualifier.",
+      "solution": "In Vue, I build the team list from member profiles. I trim spaces and ignore case when checking for duplicates, then group tools by category.",
+      "result": "Editing a profile updates the team overview in the same build.",
+      "link": "Source code",
+      "caption": "A member’s skills feed the list below their profile."
     },
     "ru": {
       "category": "Командный сайт",
       "question": "Как обновлять навыки команды вместе с профилями участников?",
-      "role": "Фронтенд и развёртывание сайта для отбора на хакатон «Волга.ТОП»",
-      "solution": "Я сделал карточки участников и общий список навыков на Vue. Список собирается из профилей, убирает повторы и группирует технологии по категориям.",
-      "result": "Достаточно изменить профиль участника, чтобы обновить список команды. Я также подготовил запуск через Docker и развернул сайт.",
-      "link": "Исходный код"
-    }
+      "role": "Сделал фронтенд и развернул сайт через Docker для отбора на «Волга.ТОП».",
+      "solution": "На Vue собрал общий список из профилей. Для поиска повторов убрал лишние пробелы и привёл названия к нижнему регистру, затем сгруппировал технологии по категориям.",
+      "result": "Достаточно изменить профиль участника, чтобы при сборке обновился список команды.",
+      "link": "Исходный код",
+      "caption": "Навыки из карточки участницы попадают в общий список под профилями."
+    },
+    "images": [
+      {
+        "file": "pingwin.webp",
+        "width": 1348,
+        "height": 926,
+        "en": "PingWin member profile with skills and linked team projects.",
+        "ru": "Профиль участницы PingWin с навыками и проектами команды."
+      }
+    ]
   },
   {
     "name": "System Monitor",
     "url": "https://github.com/quevexvv/System-Monitor",
     "en": {
       "category": "Linux desktop app",
-      "question": "What should a system monitor show when a sensor is missing?",
-      "role": "Developed a Linux monitor in Python and PySide6",
-      "solution": "Each source reports its own status. The code that collects metrics is separate from the Qt interface.",
-      "result": "A missing fan sensor shows up as unavailable while CPU, memory and disk readings remain visible.",
-      "link": "Source code"
+      "question": "What should a monitor show when a sensor is missing?",
+      "role": "I built a Linux system monitor in Python and PySide6.",
+      "solution": "I separated data collection from the Qt interface. Each source sends a value, a timestamp and its own status.",
+      "result": "A missing fan sensor doesn’t hide the CPU, memory or disk readings.",
+      "link": "Source code",
+      "caption": "Three states of a fan reading"
     },
     "ru": {
       "category": "Приложение для Linux",
-      "question": "Что показать в системном мониторе, если датчик недоступен?",
-      "role": "Разработка монитора для Linux на Python и PySide6",
-      "solution": "У каждого источника данных свой статус. Сбор метрик отделён от интерфейса на Qt.",
-      "result": "Если датчик оборотов вентилятора недоступен, приложение сообщает об этом и продолжает показывать загрузку процессора, памяти и диска.",
-      "link": "Исходный код"
-    }
+      "question": "Что показать, если у компьютера нет датчика оборотов?",
+      "role": "Написал системный монитор для Linux на Python и PySide6.",
+      "solution": "Я отделил сбор данных от интерфейса Qt. Каждый источник передаёт значение, время измерения и собственный статус.",
+      "result": "Если датчик оборотов недоступен, показатели процессора, памяти и диска остаются на экране.",
+      "link": "Исходный код",
+      "caption": "Три состояния датчика вентилятора"
+    },
+    "source": "https://github.com/quevexvv/System-Monitor/blob/d0bd93ca993b391b416fbb33187e9c134cfd21d0/infrastructure/sources/fan_source.py",
+    "trace": [
+      {
+        "symbol": "OK",
+        "en": "The sensor returned an RPM value",
+        "ru": "Получено число оборотов в минуту"
+      },
+      {
+        "symbol": "UNAVAILABLE",
+        "en": "No fan data is available",
+        "ru": "Данные о вентиляторе недоступны"
+      },
+      {
+        "symbol": "ERROR",
+        "en": "An unexpected read error occurred",
+        "ru": "При чтении произошла ошибка"
+      }
+    ]
   },
   {
     "name": "Tail Thief",
     "url": "https://github.com/quevexvv/FunFlow-Game",
     "en": {
       "category": "Unity game jam",
-      "question": "How could five people build one game while working on separate systems?",
-      "role": "Game core, scene integration and build for the FunFlow × TPU jam",
-      "solution": "The core defines interfaces for the run, inventory and player controls. I connected the team’s modules in the main Unity scene.",
-      "result": "We shipped a three-level museum heist game. The more loot you carry, the shorter each slide becomes.",
-      "link": "Source code"
+      "question": "How can five people build one game in parallel?",
+      "role": "I built the core, integrated the scene and packaged the game for the FunFlow × TPU jam.",
+      "solution": "I defined interfaces for the run, inventory and player controls. The movement code reads the bag’s weight through the inventory interface.",
+      "result": "We shipped three museum levels. As the bag fills up, the player slides a shorter distance.",
+      "link": "Source code",
+      "caption": "Main menu of the Unity build."
     },
     "ru": {
       "category": "Игра на Unity",
-      "question": "Как впятером собрать одну игру, работая над разными модулями?",
-      "role": "Ядро, интеграция сцены и сборка для геймджема FunFlow × ТПУ",
-      "solution": "В ядре определены интерфейсы для состояния забега, инвентаря и управления персонажем. Я связал модули команды в главной сцене Unity.",
-      "result": "Мы собрали игру из трёх уровней про ограбление музея. Чем тяжелее мешок с добычей, тем короче скольжение персонажа.",
-      "link": "Исходный код"
-    }
+      "question": "Как впятером работать над одной игрой параллельно?",
+      "role": "Отвечал за ядро, интеграцию сцены и сборку для геймджема FunFlow × ТПУ.",
+      "solution": "Я задал интерфейсы забега, инвентаря и управления. Например, код движения получает вес мешка через интерфейс инвентаря.",
+      "result": "Мы собрали игру из трёх уровней про ограбление музея. Чем тяжелее добыча, тем короче скольжение персонажа.",
+      "link": "Исходный код",
+      "caption": "Главное меню игры на Unity."
+    },
+    "images": [
+      {
+        "file": "tail-thief.webp",
+        "width": 1214,
+        "height": 678,
+        "en": "Tail Thief main menu, showing the heist setting in a museum.",
+        "ru": "Главное меню Tail Thief на фоне музейного зала."
+      }
+    ]
   }
 ]

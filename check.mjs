@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { data, pages, render } from './render.mjs';
 
 assert.deepEqual(pages, { en: 'index.html', ru: 'ru.html' });
@@ -18,7 +19,21 @@ for (const lang of Object.keys(pages)) {
   assert.equal(html.match(/<details\b/g)?.length ?? 0, data.projects.length);
   assert.equal(html.match(/<details class="case" open>/g)?.length ?? 0, Math.min(1, data.projects.length));
   assert.equal(html.match(/<div class="case-panel">/g)?.length ?? 0, data.projects.length);
-  assert(html.includes(`<path d="${data.profile.imageOutline ?? ''}">`));
+  assert(html.includes(`d="${data.profile.imageOutline}"`));
+  for (const project of data.projects) {
+    for (const url of [project.url, project.source, project.install].filter(Boolean)) {
+      assert(html.includes(`href="${url}"`), url);
+    }
+    for (const image of project.images ?? []) {
+      const file = 'assets/projects/' + image.file;
+      assert(existsSync('public/' + file), file);
+      assert(html.includes(`src="./${file}"`));
+    }
+  }
+  for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
+    assert(image.includes('draggable="false"'));
+    assert.match(image, /alt="[^"]+"/);
+  }
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'));
 }
 
