@@ -18,7 +18,7 @@ for (const lang of Object.keys(pages)) {
   assert.equal(html.match(/<details\b/g)?.length ?? 0, data.projects.length);
   assert.equal(html.match(/<details class="case" open>/g)?.length ?? 0, Math.min(1, data.projects.length));
   assert.equal(html.match(/<div class="case-panel">/g)?.length ?? 0, data.projects.length);
-  assert(html.includes(`<path d="${data.profile.imageOutline ?? ''}">`));
+  assert(html.includes(`d="${data.profile.imageOutline}"`));
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert(html.includes('id="' + id + '"'));
 }
 

@@ -8,7 +8,7 @@
     "lastName": "Воронин",
     "role": "Инженер-программист",
     "description": "Вадим Воронин, инженер-программист и студент программы «ТОП-ИТ» Томского политеха. Инструменты для разработчиков, настольные приложения и командные проекты.",
-    "intro": "Мне интересно, что происходит между нажатием кнопки и результатом.",
+    "intro": "Пишу настольные приложения и инструменты для разработчиков.",
     "thesis": "Начинаю с того, что человек пытается сделать.",
     "bio": "Я учусь на программе «ТОП-ИТ» в Томском политехе. Пишу инструменты для разработчиков и настольные приложения. В команде делал игру для геймджема и сайт для хакатона. Мне нравятся вопросы, которые кажутся простыми, пока не сядешь за код. Если я пропущу лекцию сегодня, что должно остаться в расписании через неделю?",
     "focus": [
@@ -23,16 +23,15 @@
       }
     ],
     "contactText": "Открыт к стажировкам, командной работе и новым проектам.",
-    "figure": "Профиль V",
     "imageAlt": "Буква V, собранная из серебристых пластин с одним медным слоем",
-    "drawingAlt": "Сечение одной пластины. Два плеча сходятся в основании буквы V."
+    "drawingAlt": "Чертёж пластин монограммы V с выделенным медным слоем."
   },
   "en": {
     "firstName": "Vadim",
     "lastName": "Voronin",
     "role": "Software engineer",
     "description": "Vadim Voronin, software engineer and TOP-IT student at Tomsk Polytechnic University. Explore my work on developer tools, desktop apps and team projects.",
-    "intro": "I like figuring out what happens between a click and the result.",
+    "intro": "I build desktop apps and tools for developers.",
     "thesis": "I start with what the person is trying to do.",
     "bio": "I study in the TOP-IT program at Tomsk Polytechnic University. I build developer tools and desktop apps, and I’ve worked on a game jam team and a hackathon website. I like questions that sound small until you write the code. If I skip a lecture today, what should my timetable show next week?",
     "focus": [
@@ -50,8 +49,7 @@
       }
     ],
     "contactText": "I’m open to internships, collaborations and new projects.",
-    "figure": "V profile",
     "imageAlt": "A letter V made of silver plates with a single copper layer",
-    "drawingAlt": "Cross section of one plate. Two arms meet at the base of the V."
+    "drawingAlt": "Technical drawing of the stacked V with the copper plate highlighted."
   }
 }
