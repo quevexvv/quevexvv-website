@@ -1,7 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { root } from './paths.js'
+import type { Locale, Project, UiLabels } from './content/types'
 
-const { project, lang, labels, first } = defineProps(['project', 'lang', 'labels', 'first'])
+const { project, lang, labels, first } = defineProps<{
+  project: Project
+  lang: Locale
+  labels: Pick<UiLabels, 'role' | 'solution' | 'result' | 'install' | 'visit' | 'sourceFile'>
+  first: boolean
+}>()
+const facts = ['role', 'solution', 'result'] as const
 const copy = project[lang]
 const proof = project.proof
 </script>
@@ -18,7 +25,7 @@ const proof = project.proof
         <div class="case-copy">
           <h3>{{ copy.category }}</h3>
           <dl class="facts">
-            <template v-for="key in ['role', 'solution', 'result']" :key="key">
+            <template v-for="key in facts" :key="key">
               <dt>{{ labels[key] }}</dt>
               <dd>{{ copy[key] }}</dd>
             </template>
