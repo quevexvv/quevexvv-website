@@ -9,7 +9,7 @@ await build({
   build: {
     assetsDir: '',
     lib: {
-      entry: 'src/client.js',
+      entry: 'src/client/index.js',
       name: 'Portfolio',
       formats: ['iife'],
       fileName: () => 'site.js',

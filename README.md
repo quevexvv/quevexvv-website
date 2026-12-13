@@ -57,7 +57,9 @@ Run `npm run typecheck`, `npm test` and `npm run build` after edits. Check both 
 
 [build.mjs](build.mjs) uses Vite and Vue 3 to render [shared components](src/Page.vue) into static `index.html` and `ru/index.html`. The legacy `ru.html` path serves a copy of the Russian page. No Vue runtime ships to the browser. The language switch, case studies and monogram views work without JavaScript.
 
-[engraving.js](src/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. [Monogram.vue](src/Monogram.vue) aligns the image and drawing in one coordinate system. [disclosures.js](src/disclosures.js) keeps the panel open until the collapse ends. With reduced motion or without Web Animations, native `<details>` handles toggling.
+[Page.vue](src/Page.vue) composes the [header](src/SiteHeader.vue), [hero](src/Hero.vue), [case studies](src/ProjectCase.vue) and [contacts](src/Contacts.vue). The [browser entry](src/client/index.js) loads styles and scripts for the menu, old bookmarks, monogram and disclosures.
+
+[engraving.js](src/client/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. [Monogram.vue](src/Monogram.vue) aligns the image and drawing in one coordinate system. [disclosures.js](src/client/disclosures.js) keeps the panel open until the collapse ends. With reduced motion or without Web Animations, native `<details>` handles toggling.
 
 ## Project screenshots
 
