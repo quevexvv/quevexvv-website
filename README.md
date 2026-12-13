@@ -10,16 +10,18 @@ My personal portfolio. I study in the TOP-IT program at Tomsk Polytechnic Univer
 
 ## Run locally
 
-Use Node.js 18 or later. The build uses only built-in Node.js modules.
+Use Node.js 22.13 or later and npm.
 
 ```sh
 git clone https://github.com/quevexvv/quevexvv-website.git
 cd quevexvv-website
+npm ci
 npm test
 npm run build
+npm run preview
 ```
 
-Open `dist/index.html` for English or `dist/ru.html` for Russian. Both work directly from disk.
+Open the [English](http://localhost:4173/quevexvv-website/) or [Russian](http://localhost:4173/quevexvv-website/ru.html) page. Rebuild after editing.
 
 ## Deployment
 
@@ -45,12 +47,12 @@ Run `npm test` and `npm run build` after edits. Check both languages before open
 
 ## How it works
 
-[build.mjs](build.mjs) renders both languages from [one template](page.html). The language switch, case studies, timetable filter and monogram views work without JavaScript.
+[build.mjs](build.mjs) uses Vite and Vue 3 to render [shared components](src/Page.vue) into static `index.html` and `ru.html`. No Vue runtime ships to the browser. The language switch, case studies, timetable filter and monogram views work without JavaScript.
 
-[engraving.js](engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. The optional `imageOutline` is an SVG path on a 500 × 500 grid that moves with the V to hide the lines between its plates.
+[engraving.js](src/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. The optional `imageOutline` is an SVG path on a 500 × 500 grid that moves with the V to hide the lines between its plates.
 
 ## Feedback and license
 
 [Open an issue](https://github.com/quevexvv/quevexvv-website/issues) for a bug or translation correction. For layout problems, include the language, browser and viewport width.
 
-Released under the [MIT License](LICENSE). The bundled Rubik font is distributed under the [SIL Open Font License 1.1](assets/Rubik-OFL.txt).
+Released under the [MIT License](LICENSE). The bundled Rubik font is distributed under the [SIL Open Font License 1.1](public/assets/Rubik-OFL.txt).
