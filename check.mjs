@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { ssrInterpolate as escapeHtml } from 'vue/server-renderer';
 import { data, pages, render } from './render.mjs';
 import { projectRedirects } from './src/paths.js';
 
@@ -27,6 +28,7 @@ for (const lang of Object.keys(pages)) {
   assert(html.includes(`href="https://t.me/${data.profile.contact.telegram}"`));
   assert(html.includes(`<link rel="canonical" href="${site}${pages[lang]}"`));
   for (const asset of ['site.js', 'site.css', 'assets/mark.svg', 'assets/rubik.woff2', 'assets/' + data.profile.image]) {
+    if (asset.startsWith('assets/')) assert(existsSync('public/' + asset), asset);
     assert(html.includes(`="${root}${asset}"`), asset);
   }
   const other = lang === 'en' ? 'ru' : 'en';
@@ -35,18 +37,20 @@ for (const lang of Object.keys(pages)) {
     assert(html.includes(`<link rel="alternate" hreflang="${code}" href="${site}${directory}"`));
   }
   assert(!html.includes('{{'));
-  assert(html.includes('<title>' + data.profile[lang].firstName));
-  assert(html.includes('name="description" content="' + data.profile[lang].description + '"'));
+  assert(html.includes('<title>' + escapeHtml(data.profile[lang].firstName)));
+  assert(html.includes('name="description" content="' + escapeHtml(data.profile[lang].description) + '"'));
   assert(html.includes('property="og:locale" content="' + (lang === 'ru' ? 'ru_RU' : 'en_US') + '"'));
   assert.equal(html.match(/<details\b/g)?.length ?? 0, data.projects.length);
   assert.equal(html.match(/<details class="case" open>/g)?.length ?? 0, Math.min(1, data.projects.length));
   assert.equal(html.match(/<div class="case-panel">/g)?.length ?? 0, data.projects.length);
   assert(html.includes(`d="${data.profile.imageOutline}"`));
   for (const project of data.projects) {
-    for (const url of [project.url, project.source, project.install, project.site].filter(Boolean)) {
-      assert(html.includes(`href="${url}"`), url);
+    for (const url of [project.repository?.url, project.proof?.source, project.install, project.site].filter(Boolean)) {
+      assert(html.includes(`href="${escapeHtml(url)}"`), url);
     }
-    for (const image of project.images ?? []) {
+    if (project.proof) assert(html.includes(escapeHtml(project.proof.caption[lang])));
+    for (const image of project.proof?.images ?? []) {
+      assert(html.includes(`alt="${escapeHtml(image.alt[lang])}"`));
       const file = 'assets/projects/' + image.file;
       assert(existsSync('public/' + file), file);
       assert(html.includes(`src="${root}${file}"`));
@@ -61,15 +65,17 @@ for (const lang of Object.keys(pages)) {
 
 const example = {
   name: 'A & B',
+  en: { category: 'Test', question: 'Example', role: 'Author', solution: 'Example', result: 'Done' },
   ru: { category: 'Test', question: '<test>', role: 'Author', solution: 'Example', result: 'Done' },
 };
-await assert.rejects(() => render({ ...data, projects: [example] }, 'en'), /Missing en/);
+const blank = { ...example, en: { ...example.en, role: '  ' } };
+await assert.rejects(() => render({ ...data, projects: [blank] }, 'en'), /Empty text.*en.role/);
 const page = await render({ ...data, projects: [example] }, 'ru');
 assert(page.includes('A &amp; B'));
 assert(page.includes('&lt;test&gt;'));
 assert(!page.includes('class="proof'));
 assert(!(await render({ ...data, projects: [] }, 'ru')).includes('#projects'));
-await assert.rejects(() => render({ ...data, projects: [{ ...example, url: 'javascript:void(0)' }] }, 'ru'), /HTTP/);
+await assert.rejects(() => render({ ...data, projects: [{ ...example, site: 'javascript:void(0)' }] }, 'ru'), /HTTP/);
 assert(!(await render({ ...data, skills: [] }, 'ru')).includes('#skills'));
 const skills = [{ ru: 'Tools', items: ['A & B', 'C++'] }];
 assert((await render({ ...data, skills }, 'ru')).includes('<li>A &amp; B</li><li>C++</li>'));

@@ -1,0 +1,52 @@
+import type { Localized, UiLabels } from './types'
+
+export const ui = {
+  ru: {
+    name: "Русский",
+    language: "Язык страницы",
+    skip: "К содержанию",
+    top: "к началу",
+    navigation: "Основная навигация",
+    approach: "Подход",
+    projects: "Проекты",
+    cta: "Смотреть проекты",
+    view: "Вид монограммы",
+    volume: "Объём",
+    section: "Сечение",
+    selected: "Избранные проекты",
+    role: "Моя роль",
+    solution: "Решение",
+    result: "Результат",
+    focus: "Инженерный фокус",
+    skills: "Навыки",
+    contact: "Контакты",
+    install: "Установить в Firefox",
+    sourceFile: "Открыть файл",
+    back: "К началу",
+    visit: "Открыть сайт"
+  },
+  en: {
+    name: "English",
+    skip: "Skip to content",
+    top: "back to top",
+    navigation: "Main navigation",
+    approach: "Approach",
+    projects: "Projects",
+    cta: "View projects",
+    view: "Monogram view",
+    volume: "Solid",
+    section: "Section",
+    selected: "Selected projects",
+    role: "My role",
+    solution: "Solution",
+    result: "Result",
+    focus: "Engineering focus",
+    skills: "Skills",
+    contact: "Contact",
+    language: "Language",
+    install: "Install in Firefox",
+    sourceFile: "View source file",
+    back: "Back to top",
+    visit: "Visit website"
+  }
+} satisfies Localized<UiLabels>

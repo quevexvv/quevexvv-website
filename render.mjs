@@ -5,7 +5,7 @@ import vue from '@vitejs/plugin-vue';
 await build({
   plugins: [vue()],
   build: {
-    ssr: 'src/page.js',
+    ssr: 'src/page.ts',
     outDir: 'node_modules/.portfolio',
     copyPublicDir: false,
   },

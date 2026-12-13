@@ -4,7 +4,7 @@
 
 My personal portfolio. I study in the TOP-IT program at Tomsk Polytechnic University and build developer tools and desktop apps. Each project starts with a question I had to answer, from how to skip one lecture to how to connect five people’s work in a Unity game.
 
-**[Visit the portfolio](https://quevexvv.github.io/)** · [GitHub profile](https://github.com/quevexvv) · [Project data](data/projects.json) · [MIT license](LICENSE)
+**[Visit the portfolio](https://quevexvv.github.io/)** · [GitHub profile](https://github.com/quevexvv) · [Project data](src/content/projects.ts) · [MIT license](LICENSE)
 
 ![Vadim Voronin, software engineer, beside a layered V with Solid and Section controls](docs/preview-en.webp)
 
@@ -16,6 +16,7 @@ Use Node.js 22.13 or later and npm.
 git clone https://github.com/quevexvv/quevexvv.github.io.git
 cd quevexvv.github.io
 npm ci
+npm run typecheck
 npm test
 npm run build
 npm run preview
@@ -25,7 +26,7 @@ Open the [English](http://localhost:4173/) or [Russian](http://localhost:4173/ru
 
 ## Deployment
 
-[GitHub Actions](https://github.com/quevexvv/quevexvv.github.io/actions/workflows/check.yml) tests and builds each pull request. Every push to `main` runs the same checks and publishes the contents of `dist/` to GitHub Pages if they pass. You can also run the workflow manually on `main` to republish the site. Generated files stay out of Git.
+[GitHub Actions](https://github.com/quevexvv/quevexvv.github.io/actions/workflows/check.yml) checks types, runs tests and builds each pull request. Every push to `main` runs the same checks and publishes the contents of `dist/` to GitHub Pages if they pass. You can also run the workflow manually on `main` to republish the site. Generated files stay out of Git.
 
 The old paths `/quevexvv-website/`, `/quevexvv-website/ru/` and `/quevexvv-website/ru.html` redirect to the corresponding language at the new address.
 
@@ -33,20 +34,24 @@ The old paths `/quevexvv-website/`, `/quevexvv-website/ru/` and `/quevexvv-websi
 
 | File | What to change |
 | --- | --- |
-| [profile.json](data/profile.json) | Name, introduction, engineering focus, contact and artwork |
-| [projects.json](data/projects.json) | Case studies, repository links, examples and display order |
-| [skills.json](data/skills.json) | Skill groups and their shared lists of tools |
-| [ui.json](data/ui.json) | Navigation, controls and screen reader labels |
+| [profile.ts](src/content/profile.ts) | Name, introduction, engineering focus, contact and artwork |
+| [projects.ts](src/content/projects.ts) | Case studies, repository links, examples and display order |
+| [skills.ts](src/content/skills.ts) | Skill groups and their shared lists of tools |
+| [ui.ts](src/content/ui.ts) | Navigation, controls and screen reader labels |
 | [tokens.css](tokens.css) | Colors, fonts, spacing and layout limits |
 
-To add a project, copy an object in `projects.json` and update its shared `name` and `url`. Fill in both `en` and `ru`. The first project opens by default.
+Edit shared contacts and artwork in [profile.ts](src/content/profile.ts) and update the text in its `en` and `ru` blocks. TypeScript editors use [the content types](src/content/types.ts) to flag missing fields.
 
-- For screenshots, add `images` with WebP filenames from [the project assets](public/assets/projects), dimensions and alt text in both languages. For code walkthroughs, add `trace` and a `source` link to the file at a specific commit. Include a localized `caption` in either case.
-- Omit these fields for a text-only case. Add `install` for a Firefox install link or `site` for a live project link.
-- For a project without a public link, omit `url` and both `link` labels.
+### Add a case study
+
+Copy an object in [projects.ts](src/content/projects.ts), change `name` and fill in `en` and `ru`. Array order sets the display order. The first case opens by default.
+
+- For screenshots, follow Clean Timetable. Set `kind: "screenshots"` in `proof`, add a bilingual `caption` and include at least one entry in `images`. Each needs a WebP filename from [the project assets](public/assets/projects), width, height and both translations of `alt`.
+- For a walkthrough, follow VK Music Desktop. Set `kind: "code"` in `proof`, link `source` to a file at a specific commit and add a bilingual `caption`. Each step in `trace` needs a symbol and an explanation in both languages.
+- Omit `proof` for a text-only case. For public code, supply `repository.url`, `repository.label.en` and `repository.label.ru`. Otherwise omit `repository`. Use `install` for a Firefox install link or `site` for a live project.
 - An empty projects or skills array removes that section and its navigation link.
 
-Run `npm test` and `npm run build` after edits. Check both languages before opening a pull request.
+Run `npm run typecheck`, `npm test` and `npm run build` after edits. Check both languages.
 
 ## How it works
 
