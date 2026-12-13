@@ -40,7 +40,7 @@ npm run preview
 Чтобы добавить проект, скопируйте объект в `projects.json`, замените общие поля `name` и `url` и заполните обе версии текста, `en` и `ru`. Первый проект открыт по умолчанию.
 
 - Для скриншотов укажите `images` с именем WebP из [папки проектов](public/assets/projects), размерами и описаниями на двух языках. Для разбора кода используйте `trace` и ссылку `source` на файл в конкретном коммите. Добавьте `caption` в оба перевода.
-- Для текстового кейса опустите эти поля. Необязательное поле `install` добавляет ссылку на установку расширения в Firefox.
+- Для текстового кейса опустите эти поля. Необязательное поле `install` добавляет ссылку на установку расширения в Firefox, а `site` — на сайт проекта.
 - Если публичной ссылки нет, уберите `url` и подписи `link` в обеих версиях.
 - Чтобы скрыть раздел проектов или навыков вместе со ссылкой в меню, оставьте в его файле пустой массив `[]`.
 
@@ -54,7 +54,7 @@ npm run preview
 
 ## Скриншоты проектов
 
-Снимки Clean Timetable 1.1.0 сделаны в Chromium на [тестовом расписании](https://github.com/quevexvv/clean-timetable/blob/b68289196d3eed541f7ab40daac5284748705de9/tests/fixtures/week.html) до и после пропуска лекции. [Профиль PingWin](https://github.com/quevexvv/pingwin-website/blob/afe2fcf170f89ab529a776a9dec9e0300836b3b1/docs/screenshots/team.jpg) и [меню Tail Thief](https://github.com/quevexvv/FunFlow-Game/blob/785de5c883e7aeecac5f349ea37a738df83e0c76/docs/screenshot.png) взяты из документации проектов.
+Иллюстрация [Clean Timetable](https://github.com/quevexvv/clean-timetable/blob/b68289196d3eed541f7ab40daac5284748705de9/docs/assets/listing/github-social.png) взята из README расширения. Снимок [PingWin](https://quevexvv.gitverse.site/pingwin-website/#skills) показывает раздел «Что мы используем». Снимок [меню Tail Thief](https://github.com/quevexvv/FunFlow-Game/blob/785de5c883e7aeecac5f349ea37a738df83e0c76/docs/screenshot.png) взят из документации игры.
 
 ## Обратная связь и лицензия
 

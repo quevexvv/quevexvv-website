@@ -31,6 +31,7 @@ export async function render(content, lang) {
       checkUrl(project.url);
       requireText(project[lang].link, project.name + '.link');
     }
+    if (project.site) checkUrl(project.site);
     if (project.install) checkUrl(project.install);
     if (project.trace) checkUrl(project.source);
     if (project.images || project.trace) requireText(project[lang].caption, 'caption');

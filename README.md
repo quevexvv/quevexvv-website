@@ -40,11 +40,7 @@ Open the [English](http://localhost:4173/quevexvv-website/) or [Russian](http://
 To add a project, copy an object in `projects.json` and update its shared `name` and `url`. Fill in both `en` and `ru`. The first project opens by default.
 
 - For screenshots, add `images` with WebP filenames from [the project assets](public/assets/projects), dimensions and alt text in both languages. For code walkthroughs, add `trace` and a `source` link to the file at a specific commit. Include a localized `caption` in either case.
-- Omit these fields for a text-only case. [Monogram.vue](src/Monogram.vue) aligns the image and drawing in one coordinate system. [disclosures.js](src/disclosures.js) keeps the panel open until the collapse ends. With reduced motion or without Web Animations, native `<details>` handles toggling.
-
-## Project screenshots
-
-Clean Timetable 1.1.0 was captured in Chromium on the [test timetable](https://github.com/quevexvv/clean-timetable/blob/b68289196d3eed541f7ab40daac5284748705de9/tests/fixtures/week.html) before and after skipping Wednesday’s lecture. The [PingWin profile](https://github.com/quevexvv/pingwin-website/blob/afe2fcf170f89ab529a776a9dec9e0300836b3b1/docs/screenshots/team.jpg) and [Tail Thief menu](https://github.com/quevexvv/FunFlow-Game/blob/785de5c883e7aeecac5f349ea37a738df83e0c76/docs/screenshot.png) come from the project documentation.
+- Omit these fields for a text-only case. Add `install` for a Firefox install link or `site` for a live project link.
 - For a project without a public link, omit `url` and both `link` labels.
 - An empty projects or skills array removes that section and its navigation link.
 
@@ -54,7 +50,11 @@ Run `npm test` and `npm run build` after edits. Check both languages before open
 
 [build.mjs](build.mjs) uses Vite and Vue 3 to render [shared components](src/Page.vue) into static `index.html` and `ru.html`. No Vue runtime ships to the browser. The language switch, case studies and monogram views work without JavaScript.
 
-[engraving.js](src/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. The optional `imageOutline` is an SVG path on a 500 × 500 grid that moves with the V to hide the lines between its plates.
+[engraving.js](src/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. [Monogram.vue](src/Monogram.vue) aligns the image and drawing in one coordinate system. [disclosures.js](src/disclosures.js) keeps the panel open until the collapse ends. With reduced motion or without Web Animations, native `<details>` handles toggling.
+
+## Project screenshots
+
+The [Clean Timetable illustration](https://github.com/quevexvv/clean-timetable/blob/b68289196d3eed541f7ab40daac5284748705de9/docs/assets/listing/github-social.png) comes from the extension README. The [PingWin screenshot](https://quevexvv.gitverse.site/pingwin-website/#skills) shows the shared technology list. The [Tail Thief menu](https://github.com/quevexvv/FunFlow-Game/blob/785de5c883e7aeecac5f349ea37a738df83e0c76/docs/screenshot.png) comes from the game documentation.
 
 ## Feedback and license
 

@@ -2,7 +2,7 @@
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: R, put the object between the name and introduction on small screens. */
 /* Hallmark · waive 80 · the drawing follows the outlines of the original asset · the Solid and Section controls reveal the same plates in Vadim Voronin’s monogram. */
 /* Hallmark · waive 59 · an 86px join in the same dark section · the three short engineering questions belong with the approach immediately above. */
-/* Hallmark · dropped unnamed checkbox 1, This week, Next week, 08:30, 10:25 · real extension screenshots replace the schedule demo. */
+/* Hallmark · dropped unnamed checkbox 1, This week, Next week, 08:30, 10:25 · the extension documentation illustrates the filter. */
 /* Hallmark · reworded "I start with what the person is trying to do." · the introduction now leads with a specific design decision. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -453,7 +453,7 @@ h1 {
 .case[open] .expand::after {
   transform: rotate(0);
 }
-.case[open] .expand, .install {
+.case[open] .expand, .project-action {
   background: var(--color-dark-ink);
   color: var(--color-light);
   border-color: var(--color-dark-ink);
@@ -497,7 +497,7 @@ h1 {
 .facts dd + dt {
   margin-top: 20px;
 }
-.case-links, .source, .install, .back {
+.case-links, .source, .project-action, .back {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -508,7 +508,7 @@ h1 {
   flex-wrap: wrap;
   gap: 8px var(--gap-columns);
 }
-.install {
+.project-action {
   padding: 12px 20px;
   border-radius: 6px;
 }
@@ -531,27 +531,10 @@ h1 {
   outline-offset: -3px;
   outline-color: var(--color-copper);
 }
-.comparison a:focus-visible {
-  outline-color: var(--color-focus-on-dark);
-  outline-offset: 4px;
-}
 .screens img {
   width: 100%;
   height: auto;
   border-radius: 4px;
-}
-.comparison {
-  grid-template-columns: repeat(2, minmax(0, 180px));
-  justify-content: center;
-  gap: clamp(12px, 2vw, 32px);
-  background: var(--color-paper-2);
-  color: var(--color-accent);
-  padding: 28px;
-}
-.comparison span {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 15px;
 }
 .proof figcaption {
   margin-top: 12px;
@@ -665,7 +648,7 @@ h1 {
   margin-top: 44px;
 }
 @media (hover: hover) {
-  .case summary:hover .expand, .install:hover {
+  .case summary:hover .expand, .project-action:hover {
     background: var(--color-copper);
     color: var(--color-ink);
     border-color: var(--color-copper);
@@ -700,7 +683,6 @@ h1 {
   .case-body { gap: 28px; }
   .case-body figure { grid-row: 1; margin-bottom: 0; }
   .case-body .case-copy { margin-bottom: 44px; }
-  .comparison { padding: 16px; }
   .facts { margin-block: 20px; }
   .editorial { gap: 28px; }
   .approach .rail-title { display: none; }

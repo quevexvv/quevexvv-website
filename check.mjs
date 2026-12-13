@@ -21,7 +21,7 @@ for (const lang of Object.keys(pages)) {
   assert.equal(html.match(/<div class="case-panel">/g)?.length ?? 0, data.projects.length);
   assert(html.includes(`d="${data.profile.imageOutline}"`));
   for (const project of data.projects) {
-    for (const url of [project.url, project.source, project.install].filter(Boolean)) {
+    for (const url of [project.url, project.source, project.install, project.site].filter(Boolean)) {
       assert(html.includes(`href="${url}"`), url);
     }
     for (const image of project.images ?? []) {

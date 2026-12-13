@@ -20,9 +20,8 @@
     "contact": "Контакт",
     "install": "Установить в Firefox",
     "sourceFile": "Открыть файл",
-    "before": "До пропуска",
-    "after": "После",
-    "back": "К началу"
+    "back": "К началу",
+    "visit": "Открыть сайт"
   },
   "en": {
     "name": "English",
@@ -45,8 +44,7 @@
     "language": "Language",
     "install": "Install in Firefox",
     "sourceFile": "View source file",
-    "before": "Before",
-    "after": "After",
-    "back": "Back to top"
+    "back": "Back to top",
+    "visit": "Visit website"
   }
 }

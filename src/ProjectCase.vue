@@ -21,7 +21,8 @@ const copy = project[lang]
             </template>
           </dl>
           <div class="case-links">
-            <a v-if="project.install" class="install" :href="project.install">{{ labels.install }}</a>
+            <a v-if="project.install" class="project-action" :href="project.install">{{ labels.install }}</a>
+            <a v-if="project.site" class="project-action" :href="project.site">{{ labels.visit }}</a>
             <a v-if="project.url" class="source" :href="project.url">
               {{ copy.link }}
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
@@ -29,10 +30,9 @@ const copy = project[lang]
           </div>
         </div>
         <figure v-if="project.images" class="proof">
-          <div class="screens" :class="{ comparison: project.images.length === 2 }">
-            <a v-for="(image, index) in project.images" :key="image.file"
+          <div class="screens">
+            <a v-for="image in project.images" :key="image.file"
               :href="'./assets/projects/' + image.file" draggable="false">
-              <span v-if="project.images.length === 2">{{ index ? labels.after : labels.before }}</span>
               <img :src="'./assets/projects/' + image.file" :alt="image[lang]"
                 :width="image.width" :height="image.height" loading="lazy" draggable="false" />
             </a>
