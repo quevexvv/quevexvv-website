@@ -1,6 +1,8 @@
 import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { build } from 'vite';
 import { data, pages, render } from './render.mjs';
+import { projectRedirects } from './src/paths.js';
 
 await build({
   base: './',
@@ -25,3 +27,8 @@ for (const [lang, directory] of Object.entries(pages)) {
 
 // Serve old Russian bookmarks even with JavaScript disabled.
 await copyFile('dist/' + pages.ru + 'index.html', 'dist/ru.html');
+
+for (const [path, html] of Object.entries(projectRedirects())) {
+  await mkdir(dirname('dist' + path), { recursive: true });
+  await writeFile('dist' + path, html);
+}

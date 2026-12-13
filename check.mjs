@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { data, pages, render } from './render.mjs';
+import { projectRedirects } from './src/paths.js';
 
 const root = process.env.PROJECT_PAGES === 'true' ? '/quevexvv-website/' : '/';
 const site = 'https://quevexvv.github.io' + root;
+const redirects = projectRedirects();
+if (root === '/') {
+  for (const [file, target] of [['index.html', '/'], ['ru/index.html', '/ru/'], ['ru.html', '/ru/']]) {
+    const html = redirects['/quevexvv-website/' + file];
+    assert(html.includes(`location.replace('${target}' + location.search + location.hash)`));
+    assert(html.includes(`http-equiv="refresh" content="0;url=${target}"`));
+    assert(html.includes(`rel="canonical" href="https://quevexvv.github.io${target}"`));
+  }
+} else {
+  assert.deepEqual(redirects, {});
+}
+
 assert.deepEqual(pages, { en: '', ru: 'ru/' });
 for (const lang of Object.keys(pages)) {
   const html = await render(data, lang);
