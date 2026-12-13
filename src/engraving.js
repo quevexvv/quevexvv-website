@@ -1,4 +1,4 @@
-(() => {
+function initEngraving() {
   const hero = document.querySelector('.hero');
   const field = hero.querySelector('.object-field');
   const canvas = hero.querySelector('.engraving');
@@ -9,6 +9,13 @@
   const palette = getComputedStyle(canvas);
   const copper = palette.getPropertyValue('--color-accent');
   const silver = palette.getPropertyValue('--color-subtle');
+  // WebKit can execute the deferred script before the stylesheet is ready.
+  if (!copper || !silver) {
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', initEngraving, { once: true });
+    }
+    return;
+  }
   const rest = { x: 0, y: 0 };
   let target = rest;
   let position = rest;
@@ -103,4 +110,6 @@
     canvas.height = Math.round(entry.contentRect.height * scale);
     reset();
   }).observe(canvas);
-})();
+}
+
+initEngraving();
