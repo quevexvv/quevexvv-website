@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-Open the [English](http://localhost:4173/quevexvv-website/) or [Russian](http://localhost:4173/quevexvv-website/ru.html) page. Rebuild after editing.
+Open the [English](http://localhost:4173/quevexvv-website/) or [Russian](http://localhost:4173/quevexvv-website/ru/) page. Rebuild after editing.
 
 ## Deployment
 
@@ -48,7 +48,7 @@ Run `npm test` and `npm run build` after edits. Check both languages before open
 
 ## How it works
 
-[build.mjs](build.mjs) uses Vite and Vue 3 to render [shared components](src/Page.vue) into static `index.html` and `ru.html`. No Vue runtime ships to the browser. The language switch, case studies and monogram views work without JavaScript.
+[build.mjs](build.mjs) uses Vite and Vue 3 to render [shared components](src/Page.vue) into static `index.html` and `ru/index.html`. The legacy `ru.html` path serves a copy of the Russian page. No Vue runtime ships to the browser. The language switch, case studies and monogram views work without JavaScript.
 
 [engraving.js](src/engraving.js) draws the lines behind the monogram on a canvas. The metal V follows the mouse while the lines shift in the opposite direction. Drawing stops when the motion settles or the artwork leaves the viewport. Touch input and reduced motion disable parallax. [Monogram.vue](src/Monogram.vue) aligns the image and drawing in one coordinate system. [disclosures.js](src/disclosures.js) keeps the panel open until the collapse ends. With reduced motion or without Web Animations, native `<details>` handles toggling.
 

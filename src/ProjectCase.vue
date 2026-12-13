@@ -1,4 +1,6 @@
 <script setup>
+import { root } from './paths.js'
+
 const { project, lang, labels, first } = defineProps(['project', 'lang', 'labels', 'first'])
 const copy = project[lang]
 </script>
@@ -32,8 +34,8 @@ const copy = project[lang]
         <figure v-if="project.images" class="proof">
           <div class="screens">
             <a v-for="image in project.images" :key="image.file"
-              :href="'./assets/projects/' + image.file" draggable="false">
-              <img :src="'./assets/projects/' + image.file" :alt="image[lang]"
+              :href="root + 'assets/projects/' + image.file" draggable="false">
+              <img :src="root + 'assets/projects/' + image.file" :alt="image[lang]"
                 :width="image.width" :height="image.height" loading="lazy" draggable="false" />
             </a>
           </div>

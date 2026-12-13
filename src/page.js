@@ -7,7 +7,7 @@ import skills from '../data/skills.json';
 import ui from '../data/ui.json';
 
 export const data = { profile, projects, skills, ui };
-export const pages = { en: 'index.html', ru: 'ru.html' };
+export { pages } from './paths.js';
 
 function checkUrl(url) {
   if (!/^https?:$/.test(new URL(url).protocol)) throw new Error('Expected HTTP(S) URL: ' + url);
@@ -46,6 +46,6 @@ export async function render(content, lang) {
     group.items.forEach(item => requireText(item, 'skill'));
   }
   for (const key of Object.keys(ui.en)) requireText(ui[lang][key], 'ui.' + key);
-  const app = createSSRApp(Page, { ...content, lang, pages });
+  const app = createSSRApp(Page, { ...content, lang });
   return '<!doctype html>\n' + await renderToString(app);
 }

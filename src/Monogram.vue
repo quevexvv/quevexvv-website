@@ -1,4 +1,6 @@
 <script setup>
+import { root } from './paths.js'
+
 defineProps(['profile', 'person', 'labels'])
 
 // The rear and front outlines share the image's 500-unit coordinate system.
@@ -35,7 +37,7 @@ const plates = Array.from({ length: 16 }, (_, index) => {
           </defs>
         </svg>
         <div class="solid" :class="{ masked: profile.imageOutline }">
-          <img class="metal" :src="'./assets/' + profile.image" :alt="person.imageAlt"
+          <img class="metal" :src="root + 'assets/' + profile.image" :alt="person.imageAlt"
             width="1254" height="1254" fetchpriority="high" draggable="false" />
         </div>
         <svg class="section-drawing" viewBox="0 0 500 500" role="img" :aria-label="person.drawingAlt">

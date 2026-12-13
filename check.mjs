@@ -2,17 +2,23 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { data, pages, render } from './render.mjs';
 
-assert.deepEqual(pages, { en: 'index.html', ru: 'ru.html' });
+const root = '/quevexvv-website/';
+const site = 'https://quevexvv.github.io' + root;
+assert.deepEqual(pages, { en: '', ru: 'ru/' });
 for (const lang of Object.keys(pages)) {
   const html = await render(data, lang);
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes(`aria-current="page">${lang.toUpperCase()}</span>`));
   assert(html.includes(`href="mailto:${data.profile.contact.email}"`));
   assert(html.includes(`href="https://t.me/${data.profile.contact.telegram}"`));
+  assert(html.includes(`<link rel="canonical" href="${site}${pages[lang]}"`));
+  for (const asset of ['site.js', 'site.css', 'assets/mark.svg', 'assets/rubik.woff2', 'assets/' + data.profile.image]) {
+    assert(html.includes(`="${root}${asset}"`), asset);
+  }
   const other = lang === 'en' ? 'ru' : 'en';
-  assert(html.includes(`<a href="./${pages[other]}" hreflang="${other}"`));
-  for (const [code, file] of Object.entries({ ...pages, 'x-default': pages.en })) {
-    assert(html.includes(`<link rel="alternate" hreflang="${code}" href="./${file}"`));
+  assert(html.includes(`<a href="${root}${pages[other]}" hreflang="${other}"`));
+  for (const [code, directory] of Object.entries({ ...pages, 'x-default': pages.en })) {
+    assert(html.includes(`<link rel="alternate" hreflang="${code}" href="${site}${directory}"`));
   }
   assert(!html.includes('{{'));
   assert(html.includes('<title>' + data.profile[lang].firstName));
@@ -29,7 +35,7 @@ for (const lang of Object.keys(pages)) {
     for (const image of project.images ?? []) {
       const file = 'assets/projects/' + image.file;
       assert(existsSync('public/' + file), file);
-      assert(html.includes(`src="./${file}"`));
+      assert(html.includes(`src="${root}${file}"`));
     }
   }
   for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
