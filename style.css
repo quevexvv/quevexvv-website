@@ -395,7 +395,7 @@ h1 {
   color: var(--color-dark-ink);
   padding-block: clamp(72px, 8vw, 128px) clamp(88px, 10vw, 152px);
 }
-.work-head h2, .thesis, .contact-link {
+.work-head h2, .thesis, .email {
   font-size: clamp(44px, 6vw, 92px);
   line-height: 1.04;
   letter-spacing: -.04em;
@@ -634,13 +634,24 @@ h1 {
 .contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  font-size: clamp(28px, 5.2vw, 80px);
-  margin-top: 20px;
+  min-height: 44px;
+  gap: 8px;
+}
+.email {
+  display: block;
+  width: fit-content;
+  font-size: clamp(28px, 4.7vw, 72px);
+  overflow-wrap: anywhere;
+  margin-block: 20px;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 40px;
 }
 .contact-link .icon {
-  width: .72em;
-  height: .72em;
+  width: 1em;
+  height: 1em;
   color: var(--color-accent);
 }
 .back {
@@ -690,5 +701,5 @@ h1 {
   .focus-list > div { padding-block: 20px; }
   .skill-groups { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .back { margin-top: 16px; }
-  .contact-link { font-size: 7.5vw; gap: 8px; }
+  .email { font-size: 7.4vw; }
 }

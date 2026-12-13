@@ -116,10 +116,19 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
           <h2 class="rail-title">{{ labels.contact }}</h2>
           <div class="sign-off">
             <p>{{ person.contactText }}</p>
-            <a class="contact-link" :href="profile.contact.url">
-              <span>{{ profile.contact.label }} / {{ profile.handle }}</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+            <a class="contact-link email" :href="'mailto:' + profile.contact.email">
+              {{ profile.contact.email }}
             </a>
+            <div class="socials">
+              <a class="contact-link" :href="'https://t.me/' + profile.contact.telegram">
+                Telegram / @{{ profile.contact.telegram }}
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+              </a>
+              <a class="contact-link" :href="profile.contact.url">
+                {{ profile.contact.label }} / {{ profile.handle }}
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+              </a>
+            </div>
           </div>
           <a class="back" href="#top">
             {{ labels.back }}

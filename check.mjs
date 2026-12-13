@@ -7,6 +7,8 @@ for (const lang of Object.keys(pages)) {
   const html = await render(data, lang);
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes(`aria-current="page">${lang.toUpperCase()}</span>`));
+  assert(html.includes(`href="mailto:${data.profile.contact.email}"`));
+  assert(html.includes(`href="https://t.me/${data.profile.contact.telegram}"`));
   const other = lang === 'en' ? 'ru' : 'en';
   assert(html.includes(`<a href="./${pages[other]}" hreflang="${other}"`));
   for (const [code, file] of Object.entries({ ...pages, 'x-default': pages.en })) {
