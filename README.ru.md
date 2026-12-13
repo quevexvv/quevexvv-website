@@ -6,7 +6,7 @@
 
 **[Открыть сайт](https://quevexvv.github.io/quevexvv-website/ru.html)** · [Профиль на GitHub](https://github.com/quevexvv) · [Данные проектов](data/projects.json) · [Лицензия MIT](LICENSE)
 
-![Главная страница с монограммой V из металлических пластин и переключателем языков](docs/preview.png)
+![Вадим Воронин, инженер-программист. Рядом металлическая V с переключателем «Объём» и «Сечение»](docs/preview-ru.png)
 
 ## Локальный запуск
 
