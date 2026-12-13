@@ -9,7 +9,7 @@
       "solution": "Для постоянного правила я сопоставляю группу, предмет, преподавателей и тип занятия. Для разового пропуска добавляю дату и время начала.",
       "result": "Оба сайта расписания ТПУ используют один набор правил из браузера.",
       "link": "Код расширения",
-      "caption": "Тестовое расписание до и после пропуска лекции в среду. Лабораторная осталась."
+      "caption": "Одно правило скрывает две пары. Пример из документации расширения."
     },
     "en": {
       "category": "Browser extension",
@@ -18,23 +18,16 @@
       "solution": "A recurring rule matches the group, subject, instructors and class type. For a single skip I add the date and start time.",
       "result": "Both TPU timetable sites use the same rules stored in the browser.",
       "link": "Extension source code",
-      "caption": "Test timetable before and after skipping Wednesday’s lecture. The lab stays."
+      "caption": "One rule hides two classes in this example from the extension’s documentation."
     },
     "install": "https://addons.mozilla.org/en-US/firefox/addon/clean-timetable-for-tpu/",
     "images": [
       {
-        "file": "before-class.webp",
-        "width": 537,
-        "height": 1206,
-        "en": "Wednesday before filtering. The lecture menu offers a one-time skip.",
-        "ru": "Среда до фильтрации. В меню лекции можно выбрать «Пропустить пару»."
-      },
-      {
-        "file": "after-class.webp",
-        "width": 537,
-        "height": 1206,
-        "en": "After skipping the lecture, the lab below it is still on the timetable.",
-        "ru": "После пропуска лекции лабораторная по тому же предмету осталась."
+        "file": "clean-timetable.webp",
+        "width": 1280,
+        "height": 640,
+        "en": "The full TPU timetable and the filtered timetable after hiding two English classes.",
+        "ru": "Полное расписание ТПУ и расписание после фильтрации двух занятий по английскому языку."
       }
     ]
   },
@@ -128,7 +121,7 @@
       "solution": "In Vue, I build the team list from member profiles. I trim spaces and ignore case when checking for duplicates, then group tools by category.",
       "result": "Editing a profile updates the team overview in the same build.",
       "link": "Source code",
-      "caption": "A member’s skills feed the list below their profile."
+      "caption": "Each tool appears once, even if several team members list it in their profiles."
     },
     "ru": {
       "category": "Командный сайт",
@@ -137,17 +130,18 @@
       "solution": "На Vue собрал общий список из профилей. Для поиска повторов убрал лишние пробелы и привёл названия к нижнему регистру, затем сгруппировал технологии по категориям.",
       "result": "Достаточно изменить профиль участника, чтобы при сборке обновился список команды.",
       "link": "Исходный код",
-      "caption": "Навыки из карточки участницы попадают в общий список под профилями."
+      "caption": "Список технологий собирается из профилей команды. Каждая технология появляется один раз."
     },
     "images": [
       {
-        "file": "pingwin.webp",
-        "width": 1348,
-        "height": 926,
-        "en": "PingWin member profile with skills and linked team projects.",
-        "ru": "Профиль участницы PingWin с навыками и проектами команды."
+        "file": "pingwin-skills.webp",
+        "width": 1080,
+        "height": 559,
+        "en": "PingWin’s shared list of technologies with a category for each tool.",
+        "ru": "Раздел «Что мы используем» на сайте PingWin. У каждой технологии указана категория."
       }
-    ]
+    ],
+    "site": "https://quevexvv.gitverse.site/pingwin-website/"
   },
   {
     "name": "System Monitor",

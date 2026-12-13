@@ -1,9 +1,10 @@
 <script setup>
 import Monogram from './Monogram.vue'
 import ProjectCase from './ProjectCase.vue'
+import { pages, root, site } from './paths.js'
 
-const { profile, projects, skills, ui, lang, pages } = defineProps([
-  'profile', 'projects', 'skills', 'ui', 'lang', 'pages'
+const { profile, projects, skills, ui, lang } = defineProps([
+  'profile', 'projects', 'skills', 'ui', 'lang'
 ])
 const person = profile[lang]
 const labels = ui[lang]
@@ -22,12 +23,13 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
       <meta property="og:description" :content="person.description" />
       <title>{{ title }}</title>
       <meta name="description" :content="person.description" />
-      <link v-for="(file, code) in pages" :key="code" rel="alternate" :hreflang="code" :href="'./' + file" />
-      <link rel="alternate" hreflang="x-default" href="./index.html" />
-      <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
-      <link rel="preload" href="./assets/rubik.woff2" as="font" crossorigin />
-      <link rel="stylesheet" href="./site.css" />
-      <component is="script" defer src="./site.js" />
+      <link rel="canonical" :href="site.href + pages[lang]" />
+      <link v-for="(directory, code) in pages" :key="code" rel="alternate" :hreflang="code" :href="site.href + directory" />
+      <link rel="alternate" hreflang="x-default" :href="site.href" />
+      <link rel="icon" type="image/svg+xml" :href="root + 'assets/mark.svg'" />
+      <link rel="preload" :href="root + 'assets/rubik.woff2'" as="font" crossorigin />
+      <link rel="stylesheet" :href="root + 'site.css'" />
+      <component is="script" defer :src="root + 'site.js'" />
     </head>
     <body id="top">
       <a class="skip" href="#main">{{ labels.skip }}</a>
@@ -47,10 +49,10 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
           <a v-if="skills.length" href="#skills">{{ labels.skills }}</a>
         </nav>
         <div class="language" role="group" :aria-label="labels.language">
-          <template v-for="(file, code, index) in pages" :key="code">
+          <template v-for="(directory, code, index) in pages" :key="code">
             <span v-if="index" aria-hidden="true">/</span>
             <span v-if="lang === code" aria-current="page">{{ code.toUpperCase() }}</span>
-            <a v-else :href="'./' + file" :hreflang="code" :lang="code" :aria-label="ui[code].name">{{ code.toUpperCase() }}</a>
+            <a v-else :href="root + directory" :hreflang="code" :lang="code" :aria-label="ui[code].name">{{ code.toUpperCase() }}</a>
           </template>
         </div>
         <a class="git" :href="profile.contact.url">
@@ -116,10 +118,19 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
           <h2 class="rail-title">{{ labels.contact }}</h2>
           <div class="sign-off">
             <p>{{ person.contactText }}</p>
-            <a class="contact-link" :href="profile.contact.url">
-              <span>{{ profile.contact.label }} / {{ profile.handle }}</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+            <a class="contact-link email" :href="'mailto:' + profile.contact.email">
+              {{ profile.contact.email }}
             </a>
+            <div class="socials">
+              <a class="contact-link" :href="'https://t.me/' + profile.contact.telegram">
+                Telegram / @{{ profile.contact.telegram }}
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+              </a>
+              <a class="contact-link" :href="profile.contact.url">
+                {{ profile.contact.label }} / {{ profile.handle }}
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+              </a>
+            </div>
           </div>
           <a class="back" href="#top">
             {{ labels.back }}
