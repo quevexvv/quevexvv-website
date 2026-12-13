@@ -1,12 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import { root } from './paths.js'
 
-defineProps(['profile', 'person', 'labels'])
+defineProps<{
+  image: string
+  outline: string
+  imageAlt: string
+  drawingAlt: string
+  view: string
+  volume: string
+  section: string
+}>()
 
 // The rear and front outlines share the image's 500-unit coordinate system.
 const plates = Array.from({ length: 16 }, (_, index) => {
   const t = index / 15
-  const point = (x, y, dx, dy) => [Math.round(x + t * dx), Math.round(y + t * dy)]
+  const point = (x: number, y: number, dx: number, dy: number) => [Math.round(x + t * dx), Math.round(y + t * dy)]
   return [
     point(14, 38, 152, 109), point(21, 26, 155, 106), point(90, 22, 149, 106),
     point(157, 206, 164, 138), point(218, 59, 196, 60), point(284, 54, 203, 60),
@@ -32,15 +40,15 @@ const plates = Array.from({ length: 16 }, (_, index) => {
         <svg class="metal-outline" viewBox="0 0 500 500" aria-hidden="true">
           <defs>
             <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
-              <path transform="scale(.002)" :d="profile.imageOutline" />
+              <path transform="scale(.002)" :d="outline" />
             </clipPath>
           </defs>
         </svg>
-        <div class="solid" :class="{ masked: profile.imageOutline }">
-          <img class="metal" :src="root + 'assets/' + profile.image" :alt="person.imageAlt"
+        <div class="solid" :class="{ masked: outline }">
+          <img class="metal" :src="root + 'assets/' + image" :alt="imageAlt"
             width="1254" height="1254" fetchpriority="high" draggable="false" />
         </div>
-        <svg class="section-drawing" viewBox="0 0 500 500" role="img" :aria-label="person.drawingAlt">
+        <svg class="section-drawing" viewBox="0 0 500 500" role="img" :aria-label="drawingAlt">
           <defs>
             <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
               <path class="hatch" d="M0 0V6" />
@@ -56,14 +64,14 @@ const plates = Array.from({ length: 16 }, (_, index) => {
     </div>
     <figcaption class="plate-caption">
       <fieldset class="modes">
-        <legend class="sr">{{ labels.view }}</legend>
+        <legend class="sr">{{ view }}</legend>
         <label>
           <input type="radio" name="projection" checked />
           <span>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
             </svg>
-            {{ labels.volume }}
+            {{ volume }}
           </span>
         </label>
         <label>
@@ -72,7 +80,7 @@ const plates = Array.from({ length: 16 }, (_, index) => {
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />
             </svg>
-            {{ labels.section }}
+            {{ section }}
           </span>
         </label>
       </fieldset>
