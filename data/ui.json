@@ -17,7 +17,12 @@
     "result": "Результат",
     "focus": "Инженерный фокус",
     "skills": "Навыки",
-    "contact": "Контакт"
+    "contact": "Контакт",
+    "install": "Установить в Firefox",
+    "sourceFile": "Открыть файл",
+    "before": "До пропуска",
+    "after": "После",
+    "back": "К началу"
   },
   "en": {
     "name": "English",
@@ -37,6 +42,11 @@
     "focus": "Engineering focus",
     "skills": "Skills",
     "contact": "Contact",
-    "language": "Language"
+    "language": "Language",
+    "install": "Install in Firefox",
+    "sourceFile": "View source file",
+    "before": "Before",
+    "after": "After",
+    "back": "Back to top"
   }
 }

@@ -6,10 +6,10 @@
   --color-muted: #b6b9b8;
   --color-subtle: #9a9f9f;
   --color-rule: #404646;
-  --color-fine: #2b3030;
   --color-accent: #f1b680;
   --color-accent-ink: #261b12;
-  --color-focus: #ffd2a5;
+  --color-focus-on-dark: #ffd2a5;
+  --color-focus: var(--color-focus-on-dark);
   --color-light: #efede6;
   --color-dark-ink: #202526;
   --color-light-rule: #a9ada6;
@@ -21,9 +21,7 @@
   --gap-columns: 24px;
   --text-md: 16px;
   --space-3xl: 24px;
-  --motion-quick: 120ms;
   --motion-short: 180ms;
-  --motion-panel: 320ms;
   --motion-cut: 680ms;
   --mast: 88px;
   --color-copper: #945022;

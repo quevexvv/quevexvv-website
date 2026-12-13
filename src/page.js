@@ -31,8 +31,14 @@ export async function render(content, lang) {
       checkUrl(project.url);
       requireText(project[lang].link, project.name + '.link');
     }
-    const demo = project[lang].demo;
-    if (demo && !['steps', 'schedule'].includes(demo.type)) throw new Error('Unknown demo type');
+    if (project.install) checkUrl(project.install);
+    if (project.trace) checkUrl(project.source);
+    if (project.images || project.trace) requireText(project[lang].caption, 'caption');
+    for (const image of project.images ?? []) {
+      if (!/^[\w-]+\.webp$/.test(image.file)) throw new Error('Invalid project image');
+      requireText(image[lang], image.file);
+    }
+    for (const item of project.trace ?? []) requireText(item[lang], item.symbol);
   }
   for (const group of skills) {
     requireText(group[lang], 'skill group');

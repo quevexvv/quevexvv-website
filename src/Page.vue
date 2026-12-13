@@ -73,6 +73,13 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
           </div>
           <Monogram :profile="profile" :person="person" :labels="labels" />
         </section>
+        <section v-if="projects.length" id="projects" class="work" aria-labelledby="work-title">
+          <div class="wrap">
+            <div class="work-head"><h2 id="work-title">{{ labels.selected }}</h2></div>
+            <ProjectCase v-for="(project, index) in projects" :key="project.name"
+              :project="project" :lang="lang" :labels="labels" :first="index === 0" />
+          </div>
+        </section>
         <section id="approach" class="approach" aria-labelledby="approach-label">
           <div class="wrap editorial">
             <p class="rail-title">{{ labels.approach }}</p>
@@ -80,13 +87,6 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
               <h2 class="thesis" id="approach-label">{{ person.thesis }}</h2>
               <p class="bio">{{ person.bio }}</p>
             </div>
-          </div>
-        </section>
-        <section v-if="projects.length" id="projects" class="work" aria-labelledby="work-title">
-          <div class="wrap">
-            <div class="work-head"><h2 id="work-title">{{ labels.selected }}</h2></div>
-            <ProjectCase v-for="(project, index) in projects" :key="project.name"
-              :project="project" :lang="lang" :labels="labels" :first="index === 0" />
           </div>
         </section>
         <section class="focus-block" aria-labelledby="focus-title">
@@ -121,6 +121,10 @@ const title = `${person.firstName} ${person.lastName} | ${person.role}`
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
             </a>
           </div>
+          <a class="back" href="#top">
+            {{ labels.back }}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6" /></svg>
+          </a>
         </div>
       </footer>
     </body>
