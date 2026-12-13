@@ -2,6 +2,9 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, tied the study of a cross-section to the author's initials and two actual software decisions. */
 /* Hallmark · waive 59 · the first join has a divider and a 71px interval · the personal statement continues the nameplate before the independent project archive. */
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 *,
 *::before,
 *::after {
