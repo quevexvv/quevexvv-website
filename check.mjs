@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { data, pages, render } from './render.mjs';
 
-const root = '/quevexvv-website/';
+const root = process.env.PROJECT_PAGES === 'true' ? '/quevexvv-website/' : '/';
 const site = 'https://quevexvv.github.io' + root;
 assert.deepEqual(pages, { en: '', ru: 'ru/' });
 for (const lang of Object.keys(pages)) {
   const html = await render(data, lang);
+  if (root === '/') assert(!html.includes('/quevexvv-website/'));
   assert(html.includes(`<html lang="${lang}">`));
   assert(html.includes(`aria-current="page">${lang.toUpperCase()}</span>`));
   assert(html.includes(`href="mailto:${data.profile.contact.email}"`));

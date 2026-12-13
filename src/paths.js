@@ -1,3 +1,4 @@
-export const site = new URL('https://quevexvv.github.io/quevexvv-website/');
+export const projectPath = '/quevexvv-website/';
+export const site = new URL(process.env.PROJECT_PAGES === 'true' ? projectPath : '/', 'https://quevexvv.github.io');
 export const root = site.pathname;
 export const pages = { en: '', ru: 'ru/' };
