@@ -6,7 +6,7 @@ My personal portfolio. I study in the TOP-IT program at Tomsk Polytechnic Univer
 
 **[Visit the portfolio](https://quevexvv.github.io/quevexvv-website/)** · [GitHub profile](https://github.com/quevexvv) · [Project data](data/projects.json) · [MIT license](LICENSE)
 
-![Portfolio home page with a layered metal V and an English and Russian language switch](docs/preview.png)
+![Vadim Voronin, software engineer, beside a layered V with Solid and Section controls](docs/preview-en.png)
 
 ## Run locally
 
